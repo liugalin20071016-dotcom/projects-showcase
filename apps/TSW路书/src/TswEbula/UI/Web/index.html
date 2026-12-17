@@ -1,0 +1,35 @@
+﻿<!doctype html>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later · Copyright (C) 2026 Galin — TSW 路书 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="author" content="Galin">
+  <meta name="generator" content="tsw-ebula 512f25b39e6f61cd">
+  <title>TSW 路书</title>
+  <link rel="stylesheet" href="panel.css">
+  <script type="module" src="webview.js"></script>
+</head>
+<body>
+  <main id="panel" aria-label="EBuLa">
+    <div id="top-keys" class="hard-keys"></div>
+    <div id="right-keys" class="hard-keys"></div>
+    <div id="bottom-keys" class="hard-keys"></div>
+    <section id="screen" aria-label="Fahrplan">
+      <header id="header"><span></span><span></span><span></span><span></span></header>
+      <div id="preview"><span id="slowdown"></span><span id="la-preview"></span><span id="halt"></span></div>
+      <div id="display">
+        <div id="page"></div>
+        <input id="search-input" type="text" tabindex="-1" autocomplete="off" spellcheck="false" aria-label="车次搜索" hidden>
+        <div id="toast" hidden></div>
+      </div>
+      <div id="status">
+        <div id="status-items"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <span>ESF</span><span id="badge"></span>
+      </div>
+      <div id="soft-keys"></div>
+    </section>
+  </main>
+</body>
+</html>

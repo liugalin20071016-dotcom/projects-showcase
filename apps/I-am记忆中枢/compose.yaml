@@ -1,0 +1,40 @@
+name: personal-ai-hub
+services:
+  hub:
+    build: .
+    ports:
+      - "127.0.0.1:${HUB_PORT:-8787}:8787"
+    environment:
+      HUB_BIND: "0.0.0.0"
+      HUB_CONTAINER: "1"
+      HUB_PORT: "8787"
+      HUB_PUBLIC_PORT: "${HUB_PORT:-8787}"
+      HUB_AUTH_MODE: "${HUB_AUTH_MODE:-demo}"
+      HUB_MEMORY_BACKEND: "sqlite-keyword"
+      HUB_TOKEN_CODEX: "${HUB_TOKEN_CODEX:-}"
+      HUB_TOKEN_CLAUDE: "${HUB_TOKEN_CLAUDE:-}"
+      HUB_TOKEN_REVIEWER: "${HUB_TOKEN_REVIEWER:-}"
+      HUB_TOKEN_OWNER: "${HUB_TOKEN_OWNER:-}"
+    volumes:
+      - ./data:/app/data
+      - ./workspaces:/app/workspaces
+      - ./config:/app/config:ro
+    restart: unless-stopped
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8787/health',timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+    logging:
+      options:
+        max-size: "5m"
+        max-file: "2"

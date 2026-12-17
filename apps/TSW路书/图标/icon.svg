@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="100%" height="100%">
+  <!-- TSW 路书 应用图标（大尺寸 48–256）：深色底 + 一块 EBuLa 屏幕：限速阶梯、行线、蓝色 ◆ 标记 -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2c3442"/>
+      <stop offset="1" stop-color="#12151b"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f5f7"/>
+      <stop offset="1" stop-color="#dfe2e8"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="54" fill="url(#bg)"/>
+  <rect x="8.5" y="8.5" width="239" height="239" rx="53.5" fill="none" stroke="#ffffff" stroke-opacity=".10"/>
+  <!-- 屏幕 -->
+  <rect x="38" y="38" width="180" height="180" rx="20" fill="url(#paper)"/>
+  <!-- 右侧时刻表行线 -->
+  <g stroke="#9aa1ad" stroke-width="5" stroke-linecap="round">
+    <line x1="142" y1="76" x2="194" y2="76"/>
+    <line x1="142" y1="106" x2="186" y2="106"/>
+    <line x1="142" y1="136" x2="194" y2="136"/>
+    <line x1="142" y1="166" x2="180" y2="166"/>
+    <line x1="142" y1="196" x2="194" y2="196"/>
+  </g>
+  <!-- 轨道竖线 -->
+  <line x1="126" y1="56" x2="126" y2="200" stroke="#14171d" stroke-width="7" stroke-linecap="round"/>
+  <!-- 限速阶梯（EBuLa 左侧的速度台阶） -->
+  <path d="M 64 200 V 150 H 86 V 104 H 106 V 56" fill="none" stroke="#14171d" stroke-width="15" stroke-linejoin="miter" stroke-linecap="butt"/>
+  <!-- 临时限速 La 橙色段 -->
+  <rect x="99" y="108" width="14" height="38" rx="2" fill="#ff8c00"/>
+  <!-- 当前位置 ◆ -->
+  <path d="M 126 120 L 142 136 L 126 152 L 110 136 Z" fill="#3b8cff" stroke="#f4f5f7" stroke-width="5" stroke-linejoin="round"/>
+</svg>

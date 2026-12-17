@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>头顶小标预览</title>
+<!-- 12-13 第二版：Claude 星芒、Codex「>_」、Antigravity 用 Gemini 四角星。直接加载桌宠真正用的 ui\pet.js，所见即桌宠里的样子。
+     用浏览器打开这个文件即可（双击）。桌宠里也能看：右键托盘 →「试一下状态」。
+     网址参数（截图用）：#w=claude,codex,ag 选哪几家；&t=1300 把右下放大图定在某一刻（毫秒）；&strip 显示逐帧条。 -->
+<style>
+html,body{margin:0;height:100%;background:#d9d4cc;overflow:hidden;font:14px/1.4 "Microsoft YaHei UI",system-ui,sans-serif;color:#2b2624}
+canvas{display:block}
+#bar{position:fixed;left:12px;top:12px;display:flex;flex-wrap:wrap;gap:6px;max-width:calc(100vw - 24px);z-index:5}
+#bar button{font:inherit;padding:5px 10px;border:2px solid #2b2624;background:#fff8ea;border-radius:4px;cursor:pointer}
+#bar button.on{background:#2b2624;color:#fff8ea}
+#bar .sep{width:100%;height:0}
+.panel{position:fixed;background:#fff8ea;border:2px solid #2b2624;border-radius:6px;padding:10px 14px;z-index:5}
+#zoom{right:12px;bottom:12px}
+#zoom canvas,#strip canvas{image-rendering:pixelated}
+#zoom .cap,#strip .cap{font-size:12px;margin-top:4px}
+#strip{left:12px;bottom:12px;display:none;max-width:calc(100vw - 60px)}
+#strip .row{display:flex;gap:8px;align-items:flex-end;margin-bottom:8px}
+#strip figure{margin:0;text-align:center}
+</style>
+</head>
+<body>
+<div id="stage" style="width:100vw;height:100vh"></div>
+<div id="bar">
+  <button data-w="claude">只有 Claude</button>
+  <button data-w="codex">只有 Codex</button>
+  <button data-w="ag">只有 Antigravity</button>
+  <button data-w="claude,codex">Claude + Codex</button>
+  <button data-w="codex,ag">Codex + Antigravity</button>
+  <button data-w="claude,codex,ag" class="on">三家一起</button>
+  <button data-w="">空闲</button>
+  <span class="sep"></span>
+  <button id="bg">换背景：深 / 浅</button>
+  <button id="stripBtn">逐帧条</button>
+</div>
+<div id="zoom" class="panel"><canvas id="zc"></canvas><div class="cap">三家放大 8 倍（同一间距、底边对齐，跟头顶一样）</div></div>
+<div id="strip" class="panel"></div>
+<script>window.__noShim=true</script>
+<script src="../src/ClaudePet/ui/three.min.js"></script>
+<script src="../src/ClaudePet/ui/pet.js"></script>
+<script>
+(()=>{const P=window.__pet;if(!P)return;
+const q=new URLSearchParams(location.hash.slice(1));
+let w=q.has('w')?q.get('w').split(',').filter(Boolean):['claude','codex','ag'],dark=false;
+const T=q.has('t')?+q.get('t'):null;
+document.querySelectorAll('[data-w]').forEach(x=>x.classList.toggle('on',x.dataset.w===w.join(',')));
+// 镜头拉近到头顶，小标看得清楚
+P.cam.position.set(0,22,44);P.cam.lookAt(0,11,0);P.cam.updateMatrixWorld();
+const apply=()=>{P.onHost({t:'cfg',sleepMs:0});P.onHost({t:'state',s:w.length?'working':'idle',cheer:false,w})};
+document.querySelectorAll('[data-w]').forEach(e=>e.onclick=()=>{w=e.dataset.w?e.dataset.w.split(','):[];document.querySelectorAll('[data-w]').forEach(x=>x.classList.toggle('on',x===e));apply()});
+document.getElementById('bg').onclick=()=>{dark=!dark;document.body.style.background=dark?'#1e1b1a':'#d9d4cc'};
+// 右下：三家放大 8 倍。每个 16×16 画布按头顶的间距摆（GAP 3.0 / 精灵 2.6 → 中心距 ≈18.5 像素格），跟着时间动
+const Z=8,STEP=Math.round(16*3.0/2.6),zc=document.getElementById('zc');zc.width=(16+STEP*2)*Z;zc.height=16*Z;const zx=zc.getContext('2d');zx.imageSmoothingEnabled=false;
+function frames(now){return [P.SPIN[[0,1,2,3,4,5,4,3,2,1][Math.floor(now/130)%10]],P.codexAt(now),P.gemAt((now+1500)%P.BREATH_MS)]}
+function draw(){const now=T??performance.now();zx.clearRect(0,0,zc.width,zc.height);frames(now).forEach((t,k)=>zx.drawImage(t.image,k*STEP*Z,0,16*Z,16*Z));if(T==null)requestAnimationFrame(draw)}
+draw();
+// 逐帧条：星芒 6 个字符、Codex（光标亮/灭、扫光几个位置）、四角星一轮里的每一档
+function strip(){const s=document.getElementById('strip');s.innerHTML='';const S=5;
+const row=(name,list)=>{const r=document.createElement('div');r.className='row';const h=document.createElement('div');h.style.width='86px';h.textContent=name;r.appendChild(h);
+for(const [tex,cap] of list){const c=document.createElement('canvas');c.width=c.height=16*S;const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(tex.image,0,0,16*S,16*S);
+const f=document.createElement('figure');f.appendChild(c);const d=document.createElement('div');d.className='cap';d.textContent=cap;f.appendChild(d);r.appendChild(f)}s.appendChild(r)};
+row('Claude',P.SPIN.map((t,i)=>[t,'·✢✳✶✻✽'[i]]));
+row('Codex',[[P.codexTex(null,true),'光标亮'],[P.codexTex(null,false),'光标灭 35%'],...[4,9,14,19].map(b=>[P.codexTex(b,true),'扫光 '+b])]);
+row('Gemini',[[P.gemTex(2,0,''),'平时'],[P.gemTex(3,0,''),'伸长'],[P.gemTex(3,1,'plus'),'最长+闪'],[P.gemTex(3,1,'dot'),'星点收'],[P.gemTex(2,0,''),'回平时'],[P.gemTex(1,0,''),'收短'],[P.gemTex(2,0,''),'平时']]);
+s.style.display='block'}
+document.getElementById('stripBtn').onclick=()=>{const s=document.getElementById('strip');if(s.style.display==='block')s.style.display='none';else strip()};
+if(q.has('strip'))strip();
+apply();})();
+</script>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>GeekFan</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar" id="toolbar">
+    <div class="brand">GEEKFAN</div>
+    <nav class="tabs" id="nav" role="tablist" aria-label="页面">
+      <button role="tab" data-value="overview">概览</button>
+      <button role="tab" data-value="curve">曲线</button>
+      <button role="tab" data-value="gpu">显卡</button>
+      <button role="tab" data-value="settings">设置</button>
+    </nav>
+    <div class="top-status"><span class="dot small" id="toolbar-dot"></span><span id="toolbar-text">正在连接</span></div>
+    <div class="ticker" id="ticker" aria-label="实时读数"></div>
+    <!-- 联想性能模式：顶栏最右，上下贴满。极客模式下整个界面换成偏红的主题。 -->
+    <div class="modebar">
+      <span class="mode-label" id="mode-label" hidden></span>
+      <div class="segmented" id="mode-seg" aria-label="联想性能模式">
+        <button data-value="performance">性能</button>
+        <button data-value="geek">极客</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 概览：状态条 / 行情块 / 左：温度、风扇图  右：实时策略、显卡速览 -->
+    <section class="view" id="view-overview">
+      <div class="strip" id="hero">
+        <span class="dot" id="hero-dot"></span>
+        <div class="strip-main">
+          <h1 class="strip-title" id="hero-title">正在连接</h1>
+          <p class="strip-sub" id="hero-reason">正在寻找 GeekFan 后台服务。</p>
+        </div>
+        <div id="hero-action" hidden><button class="btn btn-filled" id="hero-button"></button></div>
+        <div class="ctl" title="只在极客模式下接管，其他模式始终由联想固件控制。">
+          <span class="ctl-label">风扇曲线</span>
+          <div class="segmented" id="curve-mode-seg" aria-label="风扇曲线">
+            <button data-value="off">关闭</button>
+            <button data-value="dryrun">演练</button>
+            <button data-value="on">接管</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="quotes">
+        <div class="quote" id="q-cpu"></div>
+        <div class="quote" id="q-gpu"></div>
+        <div class="quote" id="q-fan"></div>
+        <div class="quote" id="q-power"></div>
+      </div>
+
+      <div class="ov-main">
+        <div class="col">
+          <div class="panel fx" style="flex:1.25">
+            <div class="panel-head">
+              <h3>温度</h3><div class="legend" id="legend-temp"></div>
+              <span class="sp"></span>
+              <div class="segmented" id="range" role="tablist" aria-label="时间范围">
+                <button data-value="60">1 分</button>
+                <button data-value="300">5 分</button>
+                <button data-value="600">10 分</button>
+              </div>
+            </div>
+            <div class="chart"><canvas id="chart-temp" role="img" aria-label="CPU 和 GPU 温度曲线"></canvas></div>
+          </div>
+          <div class="panel fx" style="flex:1">
+            <div class="panel-head"><h3>风扇</h3><div class="legend" id="legend-fan"></div></div>
+            <div class="chart"><canvas id="chart-fan" role="img" aria-label="风扇目标转速和实测转速曲线"></canvas></div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="panel">
+            <div class="panel-head"><h3>实时策略</h3></div>
+            <table class="kv">
+              <tr><td>当前依据</td><td id="driver-value">—</td></tr>
+              <tr><td>滤波后 CPU</td><td id="filtered-value">—</td></tr>
+              <tr><td>曲线目标</td><td id="target-value">—</td></tr>
+              <tr><td>持续功耗</td><td id="heavy-value">—</td></tr>
+              <tr><td>紧急温度</td><td id="emergency-value">—</td></tr>
+              <tr id="error-row" hidden><td>最近事件</td><td><span id="error-time"></span><span class="sub" id="error-text"></span></td></tr>
+            </table>
+          </div>
+          <div class="panel link fx" id="ov-gpu-panel" style="flex:1" role="button" tabindex="0" aria-label="打开显卡页">
+            <div class="panel-head"><h3>显卡速览</h3><span class="sp"></span><span class="more">去显卡页 ›</span></div>
+            <div id="ov-gpu"><div class="empty-note">正在读取显卡信息。</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 曲线：左编辑器  右响应参数 -->
+    <section class="view" id="view-curve" hidden>
+      <div class="curve-main">
+        <div class="panel fx">
+          <div class="panel-head">
+            <h3>风扇曲线</h3>
+            <div class="segmented" id="curve-seg" aria-label="编辑的曲线">
+              <button data-value="cpu">CPU 温度</button>
+              <button data-value="gpu">GPU 温度</button>
+              <button data-value="power">持续功耗</button>
+            </div>
+            <span class="sp"></span>
+            <div class="editor-readout" id="editor-readout"></div>
+          </div>
+          <div class="editor" tabindex="0" id="editor" aria-label="曲线编辑器，方向键移动选中的点">
+            <canvas id="editor-canvas"></canvas>
+          </div>
+          <p class="editor-hint"><span id="editor-hint"></span> 拖动圆点调整转速，双击曲线添加点，双击点删除，方向键微调。</p>
+        </div>
+        <div class="panel scroll" id="policy-groups"></div>
+      </div>
+    </section>
+
+    <!-- 显卡：行情块 / 显存条（通栏） / 左：独显树状图（最大）  右：核显树状图 + 两张走势图 -->
+    <section class="view" id="view-gpu" hidden>
+      <div class="quotes">
+        <div class="quote" id="q-dgpu-util"></div>
+        <div class="quote" id="q-dgpu-mem"></div>
+        <div class="quote" id="q-igpu-util"></div>
+        <div class="quote" id="q-igpu-mem"></div>
+      </div>
+
+      <div class="panel vram" id="vram"></div>
+
+      <div class="gpu-main">
+        <div class="panel fx">
+          <div class="panel-head">
+            <h3>独显 · 各应用显存</h3><span class="muted-s" id="dgpu-procs-header">面积 = 占用量</span>
+            <span class="sp"></span>
+            <span class="ctl-label">独显独占</span>
+            <div class="segmented" id="gpu-mode-seg" aria-label="独显独占">
+              <button data-value="off">关闭</button>
+              <button data-value="on">开启</button>
+            </div>
+          </div>
+          <div class="treemap dropzone" id="dgpu-procs" data-target="discrete" aria-label="用独显的程序"></div>
+          <div class="map-legend">
+            <span>颜色 = 放在共享内存（系统内存）里的比例：</span>
+            <span class="scale"><i style="background:var(--tile-g)"></i>几乎没有 <i style="background:var(--tile-y)"></i>约 1/4 <i style="background:var(--tile-r)"></i>一半以上</span>
+            <span class="foot" id="gpu-footer"></span>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="panel fx" style="flex:1.6">
+            <div class="panel-head"><h3>核显 · 各应用内存</h3><span class="muted-s" id="igpu-procs-header">深浅 = 核显占用率</span></div>
+            <div class="treemap dropzone" id="igpu-procs" data-target="integrated" aria-label="用核显的程序"></div>
+          </div>
+          <div class="panel fx" style="flex:1">
+            <div class="panel-head"><h3>占用</h3><div class="legend" id="legend-gpu-util"></div></div>
+            <div class="chart"><canvas id="chart-gpu-util" role="img" aria-label="独显和核显占用曲线"></canvas></div>
+          </div>
+          <div class="panel fx" style="flex:1">
+            <div class="panel-head"><h3>显存</h3><div class="legend" id="legend-gpu-mem"></div></div>
+            <div class="chart"><canvas id="chart-gpu-mem" role="img" aria-label="独显专用显存和共享内存曲线"></canvas></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 设置 -->
+    <section class="view" id="view-settings" hidden>
+      <div class="set-main">
+        <div class="panel">
+          <div class="group-header">通用</div>
+          <div class="group">
+            <div class="row">
+              <div class="row-label">登录时打开 GeekFan<div class="row-sub">只在托盘中运行，不弹出窗口</div></div>
+              <button class="switch" role="switch" aria-checked="false" id="sw-autostart" aria-label="登录时打开 GeekFan"></button>
+            </div>
+            <div class="row">
+              <div class="row-label">记录运行数据<div class="row-sub">每秒一行，用于以后调整曲线</div></div>
+              <button class="switch" role="switch" aria-checked="false" id="sw-telemetry" aria-label="记录运行数据"></button>
+            </div>
+          </div>
+          <div class="group-footer">风扇曲线的“关闭 / 演练 / 接管”在概览页顶部切换。</div>
+          <div id="safety-groups"></div>
+        </div>
+
+        <div class="panel">
+          <div class="group-header">设备</div>
+          <div class="group">
+            <div class="row"><div class="row-label">型号</div><div class="row-value" id="dev-model">—</div></div>
+            <div class="row"><div class="row-label">BIOS</div><div class="row-value" id="dev-bios">—</div></div>
+            <div class="row"><div class="row-label">电源</div><div class="row-value" id="dev-power">—</div></div>
+          </div>
+
+          <div class="group-header">后台服务</div>
+          <div class="group">
+            <div class="row"><div class="row-label">状态</div><div class="row-value" id="svc-state">—</div></div>
+            <div class="row link" id="open-logs" role="button" tabindex="0"><div class="row-label">打开日志文件夹</div><span class="chevron">›</span></div>
+          </div>
+          <div class="group-footer">关闭这个窗口或退出界面后，后台服务会继续控制风扇。</div>
+
+          <div class="group-header">关于</div>
+          <div class="group">
+            <div class="row"><div class="row-label">GeekFan</div><div class="row-value" id="app-version">—</div></div>
+            <div class="row link" id="quit-ui" role="button" tabindex="0"><div class="row-label" style="color:var(--red)">退出界面</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="action-bar" id="curve-actions" hidden>
+    <span class="note">曲线有未应用的修改</span>
+    <button class="btn btn-plain" id="curve-defaults">恢复默认</button>
+    <button class="btn btn-gray" id="curve-revert">还原</button>
+    <button class="btn btn-filled" id="curve-apply">应用</button>
+  </div>
+
+  <div id="toast-host"></div>
+  <div id="alert-host"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "llm": {"provider": "ollama", "config": {"model": "llama3.2:3b", "ollama_base_url": "http://127.0.0.1:11434"}},
+  "embedder": {"provider": "ollama", "config": {"model": "nomic-embed-text", "ollama_base_url": "http://127.0.0.1:11434"}},
+  "vector_store": {"provider": "qdrant", "config": {"collection_name": "personal_ai_hub", "path": "data/mem0-qdrant", "embedding_model_dims": 768}},
+  "history_db_path": "data/mem0-history.sqlite3"
+}

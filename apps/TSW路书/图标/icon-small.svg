@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="100%" height="100%">
+  <!-- 小尺寸（16–32）：去掉行线和 La，只留屏幕、阶梯、◆，线条按 32 格对齐 -->
+  <rect x="0.5" y="0.5" width="31" height="31" rx="7" fill="#1d222b"/>
+  <rect x="4" y="4" width="24" height="24" rx="3" fill="#eef0f3"/>
+  <path d="M 8.5 25 V 18.5 H 12 V 12.5 H 15 V 7" fill="none" stroke="#14171d" stroke-width="3"/>
+  <line x1="19" y1="7" x2="19" y2="25" stroke="#14171d" stroke-width="1.5"/>
+  <path d="M 19 13 L 23 17 L 19 21 L 15 17 Z" fill="#3b8cff" stroke="#eef0f3" stroke-width="1"/>
+</svg>

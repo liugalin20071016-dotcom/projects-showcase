@@ -1,0 +1,196 @@
+<title>战地1 HDR 执行报告</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* 布局：单栏阅读页，顶部实测数据条，下面按“现状 → 策略 → 步骤 → 兼容性 → 回退”往下走 */
+:root{
+  --bg:#f5f4ef; --surface:#ffffff; --fg:#22231f; --muted:#666a5f; --line:#dcdbd2;
+  --accent:#6b6a2f; --accent-soft:#ecebd6;
+  --ok:#2f7a4a; --warn:#a35b12; --bad:#b03a2e;
+  --f-display:"Space Grotesk","Noto Sans SC",system-ui,sans-serif;
+  --f-body:"Noto Sans SC",system-ui,"Microsoft YaHei",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#171814; --surface:#20211c; --fg:#e8e7df; --muted:#a3a597; --line:#36372f;
+  --accent:#c9c77c; --accent-soft:#2c2c1f; --ok:#6cc58c; --warn:#e0a35a; --bad:#ee7d70; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#171814; --surface:#20211c; --fg:#e8e7df; --muted:#a3a597; --line:#36372f;
+  --accent:#c9c77c; --accent-soft:#2c2c1f; --ok:#6cc58c; --warn:#e0a35a; --bad:#ee7d70; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.75}
+.wrap{max-width:860px;margin:0 auto;padding-block:40px 64px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:40px}
+header{display:flex;flex-direction:column;gap:8px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;color:var(--accent);text-transform:uppercase}
+h1{font-family:var(--f-display);font-size:clamp(26px,5vw,34px);line-height:1.25;margin:0;text-wrap:balance}
+h2{font-family:var(--f-display);font-size:20px;margin:0 0 12px;text-wrap:balance}
+h3{font-size:16px;margin:0 0 6px}
+p{margin:0}
+.lead{color:var(--muted);max-width:62ch}
+section{display:flex;flex-direction:column;gap:12px;min-width:0}
+code,.mono{font-family:var(--f-mono);font-size:.88em}
+code{background:var(--accent-soft);padding:1px 5px;border-radius:4px}
+kbd{font-family:var(--f-mono);font-size:.85em;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;background:var(--surface)}
+
+.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.spec div{background:var(--surface);padding:12px 14px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.spec .k{font-size:12px;color:var(--muted)}
+.spec .v{font-family:var(--f-mono);font-size:15px;font-variant-numeric:tabular-nums;font-weight:500}
+.spec .v.warn{color:var(--warn)} .spec .v.bad{color:var(--bad)}
+
+.verdict{background:var(--accent-soft);border-radius:8px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.verdict strong{font-size:16px}
+
+ol.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:20px;counter-reset:s}
+ol.steps>li{counter-increment:s;display:grid;grid-template-columns:36px 1fr;gap:12px}
+ol.steps>li::before{content:counter(s);font-family:var(--f-display);font-weight:700;font-size:15px;width:30px;height:30px;border-radius:50%;
+  border:1.5px solid var(--accent);color:var(--accent);display:grid;place-items:center}
+ol.steps>li>div{min-width:0;display:flex;flex-direction:column;gap:6px}
+ul.sub{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px}
+.when{font-size:12px;color:var(--muted);font-family:var(--f-mono)}
+.tag{display:inline-block;font-size:11px;padding:0 6px;border-radius:999px;border:1px solid currentColor;margin-left:6px;vertical-align:2px;line-height:1.6}
+.tag.check{color:var(--warn)} .tag.must{color:var(--bad)}
+
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:620px;background:var(--surface)}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-size:14px}
+th{font-size:12px;color:var(--muted);font-weight:500;background:var(--bg)}
+tr:last-child td{border-bottom:none}
+td:first-child{font-weight:500;width:28%}
+pre{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto;font-family:var(--f-mono);font-size:13px;line-height:1.6}
+.foot{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+a{color:var(--accent)}
+</style>
+
+<div class="wrap">
+<header>
+  <span class="eyebrow">Battlefield 1 · HDR10 · 2026-11-28 实测</span>
+  <h1>战地1 HDR 执行报告</h1>
+  <p class="lead">目标：玩战地1时用上显示器的 HDR，同时不让桌面和其他 SDR 软件变灰、变暗或出错。下面的数据是从这台电脑上直接读出来的。</p>
+</header>
+
+<section>
+  <h2>现状</h2>
+  <div class="spec">
+    <div><span class="k">显示器</span><span class="v">HKC OG27U165B</span></div>
+    <div><span class="k">连接</span><span class="v">DP → RTX 4060 独显</span></div>
+    <div><span class="k">当前模式</span><span class="v">3840×2160 · 120Hz</span></div>
+    <div><span class="k">Windows HDR</span><span class="v warn">支持，未开启</span></div>
+    <div><span class="k">包装标注</span><span class="v">DisplayHDR 400</span></div>
+    <div><span class="k">校准实测截断点</span><span class="v">420 nit</span></div>
+    <div><span class="k">EDID 自报峰值</span><span class="v">417 nit</span></div>
+    <div><span class="k">Windows 缩放</span><span class="v">150%</span></div>
+    <div><span class="k">游戏显示模式</span><span class="v warn">无边框窗口</span></div>
+    <div><span class="k">游戏 HDR 峰值设定</span><span class="v bad">5000 nit</span></div>
+    <div><span class="k">游戏全屏刷新率</span><span class="v bad">60 Hz</span></div>
+    <div><span class="k">渲染接口</span><span class="v">DX11</span></div>
+    <div><span class="k">自动 HDR / 校准应用</span><span class="v">未开 / 未装</span></div>
+  </div>
+  <p class="lead">包装只标了 DisplayHDR 400，Windows HDR 校准在“高亮”模式下测出的截断点是 420 nit，和 EDID 报的 417 一致，显示器菜单里也没有局部调光选项。所以这块屏的 HDR 属于 400 这一档：高光比 SDR 亮不了多少，但色彩和 4K 165Hz 的素质不受影响。网上那篇 1400 nit Mini-LED 的报道对应的应该是同系列的其他版本。笔记本自带屏不支持 HDR，不受影响。</p>
+</section>
+
+<section>
+  <div class="verdict">
+    <strong>策略：日常用 SDR，玩游戏、看 HDR 片子时才开 HDR</strong>
+    <p>HDR400 屏开着 HDR 时，SDR 内容会因为 Windows 的分段 sRGB 曲线发灰，显示器自己的伽马、颜色选项也会被锁住，而 HDR 带来的高光提升很有限。所以平时保持 SDR，用显示器的伽马和色彩模式调准；玩战地1、看 HDR 视频前按 <kbd>Win</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd> 打开 HDR，用完再关掉。</p>
+    <p>剪 HDR 视频时，高光的最终效果用手机（Pixel 的 HDR 屏）再确认一遍。</p>
+  </div>
+</section>
+
+<section>
+  <h2>执行步骤</h2>
+  <ol class="steps">
+    <li><div>
+      <h3>显示器菜单（OSD）检查</h3>
+      <span class="when">一次性 · 2 分钟</span>
+      <ul class="sub">
+        <li>DisplayPort 版本设为 <b>1.4</b>（有的菜单写作 DP 1.4 / 高带宽），不要选 1.2，否则 4K 120Hz 下开不了 HDR。</li>
+        <li>显示 → HDR 选“电影模式”或“游戏模式”（关闭就不会进入 HDR）；亮度/对比度 → 亮度模式选“高亮”。</li>
+        <li>关掉显示器自带的“动态对比度”“节能”“画面增强”，它们会干扰 HDR 的亮度。</li>
+      </ul>
+    </div></li>
+    <li><div>
+      <h3>安装并运行 Windows HDR 校准</h3>
+      <span class="when">一次性 · 5 分钟</span>
+      <ul class="sub">
+        <li>在 Microsoft Store 搜索 <b>Windows HDR Calibration</b> 并安装。</li>
+        <li>先按 <kbd>Win</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd> 打开 HDR，再运行它，按提示调三张图（最暗、最亮、全屏亮度），最后保存。</li>
+        <li>饱和度滑块保持 0 存一份“准确”用于剪片；想要鲜艳的游戏画面可以另存一份拉高饱和度的，在 设置 → 屏幕 → 颜色配置文件 里切换。</li>
+        <li>11-28 实测：最亮和全屏都在 420 nit 截断，最暗 0.07。第 5 步按 420 填。</li>
+      </ul>
+    </div></li>
+    <li><div>
+      <h3>调好 SDR 内容亮度</h3>
+      <span class="when">一次性 · HDR 开着时做</span>
+      <ul class="sub">
+        <li>设置 → 系统 → 屏幕 → 选中 HKC 这块屏 → HDR → <b>SDR 内容亮度</b>。</li>
+        <li>打开一个白底网页，拖动滑块，直到它和关闭 HDR 时亮度差不多。这是减少“发灰”最有效的一步。</li>
+        <li><b>自动 HDR</b> 保持关闭；NVIDIA App 里的 <b>RTX HDR</b> 也保持关闭。它们会把别的 SDR 游戏强行转成 HDR，颜色容易跑偏，也会和战地1 自带的 HDR 冲突。</li>
+      </ul>
+    </div></li>
+    <li><div>
+      <h3>NVIDIA 控制面板确认输出格式</h3>
+      <span class="when">一次性</span>
+      <ul class="sub">
+        <li>显示 → 更改分辨率 → “使用 NVIDIA 颜色设置”：输出颜色格式 <b>RGB</b>，输出动态范围 <b>完全</b>。</li>
+        <li>输出颜色深度能选 <b>10 bpc</b> 就选；只有 8 bpc 也可以，Windows 会用抖动补上，肉眼基本看不出差别。</li>
+      </ul>
+    </div></li>
+    <li><div>
+      <h3>战地1 游戏内设置 <span class="tag must">必须改</span></h3>
+      <span class="when">每台电脑一次 · 先开 Windows HDR 再进游戏</span>
+      <ul class="sub">
+        <li>视频 → 显示模式改为 <b>全屏</b>。Frostbite 引擎的 HDR 开关一般只在全屏下可用<span class="tag check">需实测</span>。</li>
+        <li>全屏刷新率现在存的是 <b>60 Hz</b>，改到 <b>120 Hz</b>（显示器最高 165 Hz，能选就选），不然切到全屏后会变成 60 帧。</li>
+        <li>打开 <b>HDR</b>。</li>
+        <li>HDR 峰值亮度现在是 <b>5000 nit</b>，要改成校准测出的 <b>420</b>。游戏菜单里如果没有这一项，就在游戏完全退出后修改配置文件（见下方）。</li>
+        <li>开着 HDR 重新做一遍亮度校准，也就是那个“1”字刚好看得见的测试。</li>
+      </ul>
+      <pre>文件：C:\Users\<user>\Documents\Battlefield 1\settings\PROFSAVE_profile
+GstRender.DisplayMappingHdr10PeakLuma 420.000000   ← 原来是 5000.000000
+GstRender.ResolutionHertz 120.000000               ← 原来是 60.000000
+GstRender.FullscreenMode 1                         ← 原来是 2（无边框）</pre>
+      <p class="lead" style="font-size:13px">改之前先复制一份 PROFSAVE_profile 作备份。游戏开着时改会被覆盖，必须先退出。</p>
+    </div></li>
+    <li><div>
+      <h3>玩完关掉 HDR</h3>
+      <span class="when">每次</span>
+      <ul class="sub">
+        <li>退出游戏后按 <kbd>Win</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd>，桌面回到 SDR。</li>
+      </ul>
+    </div></li>
+  </ol>
+</section>
+
+<section>
+  <h2>SDR 兼容性问题清单</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>现象</th><th>原因</th><th>处理</th></tr></thead>
+    <tbody>
+      <tr><td>桌面、网页、微信发灰、发白、偏暗</td><td>SDR 画面被放进 HDR 色彩空间显示，亮度映射不对</td><td>调第 3 步的 SDR 内容亮度；不玩游戏就关 HDR</td></tr>
+      <tr><td>截图、录屏颜色发灰或过曝</td><td>QQ、微信等老截图工具不认 HDR</td><td>用系统截图工具，或游戏里按 <kbd>Win</kbd>+<kbd>Alt</kbd>+<kbd>PrtScn</kbd>（会同时存 HDR 和 SDR 两份）</td></tr>
+      <tr><td>用 ToDesk 远程看这台电脑时颜色不对</td><td>远程画面按 SDR 编码</td><td>需要远程操作时先关 HDR</td></tr>
+      <tr><td>切换 HDR 时黑屏 1–2 秒，窗口位置跳动</td><td>显示器在切换信号模式</td><td>正常现象，不用处理</td></tr>
+      <tr><td>游戏里天空、爆炸一片死白，没有细节</td><td>游戏峰值亮度设成 5000 nit，高于屏幕实际能到的亮度</td><td>按第 5 步改成校准测出的峰值</td></tr>
+      <tr><td>游戏里 HDR 选项是灰的，点不了</td><td>Windows HDR 没开，或游戏还是无边框模式</td><td>先开 Windows HDR，再把游戏改成全屏</td></tr>
+      <tr><td>其他 SDR 游戏颜色突然变艳、变亮</td><td>自动 HDR 或 RTX HDR 被打开了</td><td>两个都关掉（第 3 步）</td></tr>
+      <tr><td>文字边缘有彩边或模糊</td><td>输出被降成 YCbCr 4:2:2</td><td>NVIDIA 控制面板改回 RGB（第 4 步）</td></tr>
+      <tr><td>开 HDR 后显示器的伽马、颜色选项变灰</td><td>HDR 信号的亮度曲线是固定的，显示器不能再套自己的设置</td><td>正常；要用这些选项就回到 SDR</td></tr>
+      <tr><td>夜间模式（护眼）</td><td>HDR 下仍然有效</td><td>无需处理</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>回退办法</h2>
+  <ul class="sub">
+    <li>任何时候按 <kbd>Win</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd> 就能关掉 HDR，立刻回到现在的样子。</li>
+    <li>游戏设置改坏了：退出游戏，把备份的 PROFSAVE_profile 复制回去。</li>
+    <li>校准结果不满意：设置 → 系统 → 屏幕 → 颜色配置文件，删掉校准生成的那一项，或者重新跑一遍校准。</li>
+  </ul>
+</section>
+
+<p class="foot">数据来源：dxdiag、显示器 EDID、Windows 注册表、战地1 配置文件 PROFSAVE_profile，读取时间 2026-11-28。HDR 档位以包装标注的 DisplayHDR 400 和 Windows HDR 校准实测为准。标了“需实测”的一项来自 Frostbite 引擎的一般规律，以游戏里实际看到的为准。</p>
+</div>

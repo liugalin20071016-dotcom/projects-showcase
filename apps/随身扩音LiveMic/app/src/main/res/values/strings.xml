@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">随身扩音</string>
+
+    <string name="state_off">未开启</string>
+    <string name="state_on">扩音中</string>
+    <string name="state_muted">已静音</string>
+    <string name="tap_to_start">轻点开始扩音</string>
+    <string name="tap_to_stop">轻点停止</string>
+    <string name="meter_in">输入</string>
+    <string name="meter_out">输出</string>
+    <string name="unit_ms">ms</string>
+    <string name="mute">静音</string>
+    <string name="unmute">取消静音</string>
+
+    <string name="section_sound">声音</string>
+    <string name="gain">增益</string>
+    <string name="howl_guard">防啸叫</string>
+    <string name="howl_guard_desc">检测到啸叫时自动压掉该频点</string>
+    <string name="voice_proc">系统人声处理</string>
+    <string name="voice_proc_desc">回声消除与降噪，会多出几毫秒延迟</string>
+
+    <string name="section_device">设备</string>
+    <string name="input">输入</string>
+    <string name="output">输出</string>
+    <string name="input_auto">自动（优先外接麦克风）</string>
+    <string name="choose_input">选择输入</string>
+    <string name="choose_output">选择输出</string>
+    <string name="output2">同时外放到</string>
+    <string name="output2_off">关闭</string>
+    <string name="phones">外放手机</string>
+    <string name="phones_none">未添加</string>
+    <string name="phones_count">%1$d 台手机</string>
+    <string name="phones_title">外放手机</string>
+    <string name="phones_empty">在另一台手机上装好随身扩音，打开「让这台手机当外放」，然后点「添加」，输入它显示的配对码。最多 4 台。</string>
+    <string name="phones_add">添加</string>
+    <string name="phones_done">完成</string>
+    <string name="phone_line">%1$s · 配对码 %2$d</string>
+    <string name="phone_ok">（%1$d 毫秒）</string>
+    <string name="phone_rejected">（配对码不对）</string>
+    <string name="phone_silent">（没有回应）</string>
+    <string name="phone_remove_title">不再外放到%1$s？</string>
+    <string name="phone_remove">移除</string>
+    <string name="phone_add_title">输入配对码</string>
+    <string name="phone_add_msg">在另一台手机上打开「让这台手机当外放」，输入它显示的 4 位配对码。两台要连着同一个 Wi-Fi 或热点。</string>
+    <string name="phone_add_go">连接</string>
+    <string name="phone_code_bad">配对码是 4 位数字</string>
+    <string name="phone_searching">正在找配对码为 %1$d 的手机…</string>
+    <string name="phone_not_found">没找到配对码为 %1$d 的手机：确认它开着「让这台手机当外放」，两台连着同一个 Wi-Fi 或热点</string>
+    <string name="phone_added">已添加 %1$s</string>
+    <string name="phone_info_ok">%1$s延迟约 %2$d 毫秒</string>
+    <string name="phone_info_rejected">%1$s拒绝了：配对码不对，删掉后重新添加</string>
+    <string name="phone_info_silent">%1$s没有回应：确认它开着「让这台手机当外放」，且在同一个 Wi-Fi 或热点</string>
+    <string name="align_multi_desc">一对多时不做同步：各设备收到就放，手机扬声器保持最低延迟</string>
+    <string name="choose_output2">同时外放到第二个设备</string>
+    <string name="output2_none">没有其他可用的输出设备。先在系统设置里连上蓝牙音箱，再回来选择。</string>
+    <string name="align">两路同步</string>
+    <string name="align_desc">自动补偿蓝牙延迟，两边同时出声，不会像回声；手机外放会跟着慢一点</string>
+    <string name="align_desc_live">已把%1$s延后 %2$d 毫秒，两边同时出声</string>
+    <string name="align_off_desc">两边各放各的：手机外放最快，蓝牙音箱会晚一些</string>
+    <string name="calibrate">测量实际延迟</string>
+    <string name="calibrate_desc">蓝牙设备内部的延迟系统算不到，建议测一次：扩音时把它放在手机旁边，点这里</string>
+    <string name="calibrate_done_desc">上次实测：%1$s比主输出慢 %2$d 毫秒。换了位置或设备可以重测</string>
+    <string name="calibrate_running">正在测量，会响四声…</string>
+    <string name="calibrate_confirm_title">测量实际延迟</string>
+    <string name="calibrate_confirm_msg">把%1$s放到手机旁边、音量调到能听清。\n\n测量约 3 秒：扩音会暂停，%1$s先响三声、主输出再响一声，手机麦克风录下来算出两边真实的时间差。</string>
+    <string name="calibrate_start">开始测量</string>
+    <string name="calibrate_need_live">先开始扩音，并确认第二个设备已经在出声，再测量</string>
+    <string name="calibrate_need_native">兼容模式下不能测量，先关掉兼容模式</string>
+    <string name="calibrate_ok">测好了：%1$s比主输出慢 %2$d 毫秒，已自动对齐</string>
+    <string name="calibrate_no_second">没听到%1$s的提示音。把它放近一点、音量调大些再试</string>
+    <string name="calibrate_no_main">没听到主输出的提示音。调大手机音量再试</string>
+    <string name="calibrate_failed">测量没完成，请再试一次</string>
+
+    <string name="section_power">延迟与功耗</string>
+    <string name="mode_low">低延迟</string>
+    <string name="mode_balanced">均衡</string>
+    <string name="mode_saver">省电</string>
+    <string name="mode_low_desc">每 2 毫秒处理一次，延迟最低，耗电最高。</string>
+    <string name="mode_balanced_desc">每 5 毫秒处理一次，延迟与耗电兼顾，推荐。</string>
+    <string name="mode_saver_desc">每 10 毫秒处理一次，处理器唤醒次数最少，延迟稍高。</string>
+    <string name="compat_mode">兼容模式</string>
+    <string name="compat_mode_desc">遇到无声、杂音或断续时打开。改用系统通用音频通道，延迟稍高</string>
+    <string name="battery_whitelist">允许后台持续运行</string>
+    <string name="battery_whitelist_desc">部分机型会在后台关掉扩音，点此关闭电池优化</string>
+    <string name="fell_back">低延迟通道在这台设备上不稳定，已自动改用兼容模式</string>
+    <string name="idle_stop">无声自动停止</string>
+    <string name="idle_stop_desc">连续 15 分钟没有声音时自动关闭</string>
+
+    <string name="footer">不联网、无广告。熄屏和切到后台都会继续扩音，通知栏可随时停止。</string>
+
+    <string name="notif_channel_live">扩音状态</string>
+    <string name="notif_channel_alert">扩音提醒</string>
+    <string name="notif_stop">停止</string>
+    <string name="notif_stopped_title">扩音已停止</string>
+
+    <string name="need_mic_permission">需要麦克风权限才能扩音</string>
+    <string name="open_settings">去设置</string>
+
+    <string name="err_input_lost">外接麦克风已断开，已自动停止，避免手机麦克风啸叫</string>
+    <string name="err_output_lost">输出设备已断开，已自动停止，避免突然外放</string>
+    <string name="err_idle">已连续 15 分钟没有声音，自动停止以省电</string>
+    <string name="err_output2_lost">%1$s已断开，主输出继续扩音；重新连上会自动接回</string>
+    <string name="err_output2_open">无法同时输出到%1$s，只用主输出继续扩音</string>
+    <string name="notif_output2_title">同时外放已中断</string>
+    <string name="err_net_compat">兼容模式下不能外放到其他手机，先关掉兼容模式</string>
+
+    <string name="section_receiver">当外放</string>
+    <string name="recv_title">让这台手机当外放</string>
+    <string name="recv_desc_off">打开后会显示一个配对码。在主手机的「外放手机」里输入它，就能用这台的扬声器一起放声音（要在同一个 Wi-Fi 或热点里）</string>
+    <string name="recv_desc_waiting">配对码 %1$d · 等待连接（本机地址 %2$s）</string>
+    <string name="recv_desc_playing">配对码 %1$d · 正在播放来自 %2$s 的声音 · 缓冲 %3$d 毫秒</string>
+    <string name="recv_desc_no_wifi">配对码 %1$d · 没有连上 Wi-Fi 或热点，几台手机要在同一个网络里</string>
+    <string name="recv_channel">当外放</string>
+    <string name="recv_notif_title">正在当外放</string>
+    <string name="recv_waiting">等待另一台手机发来声音</string>
+    <string name="recv_playing">正在播放另一台手机的声音</string>
+    <string name="recv_port_busy">无法打开接收端口，请重试</string>
+    <string name="err_start">无法打开音频设备</string>
+    <string name="err_audio">音频设备出错</string>
+    <string name="howl_notches">已压制 %1$d 个啸叫频点</string>
+    <string name="route_mismatch">系统实际输出到：%1$s</string>
+</resources>

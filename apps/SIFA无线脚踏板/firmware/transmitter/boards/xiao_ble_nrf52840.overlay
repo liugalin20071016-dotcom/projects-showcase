@@ -1,0 +1,49 @@
+/*
+ * Seeed XIAO nRF52840 (non-Sense) pedal wiring - see hardware/wiring.svg
+ *   PEDAL  D0 = P0.02  switch to GND (internal pull-up, active low)
+ *   PAIR   D1 = P0.03  push button to GND
+ *   MODE_A D2 = P0.28  mode switch contact A to GND
+ *   MODE_B D3 = P0.29  mode switch contact B to GND
+ *   Battery: VBAT -> 1M/510k -> P0.31 (AIN7); P0.14 must stay LOW (divider enable)
+ *   P0.17 = charger /CHG (low = charging), P0.13 LOW = 100 mA charge current
+ */
+#include <zephyr/dt-bindings/adc/adc.h>
+#include <zephyr/dt-bindings/adc/nrf-saadc.h>
+
+/ {
+	zephyr,user {
+		pedal-gpios = <&gpio0 2 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+		pair-gpios = <&gpio0 3 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+		mode-a-gpios = <&gpio0 28 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+		mode-b-gpios = <&gpio0 29 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+		bat-read-gpios = <&gpio0 14 GPIO_ACTIVE_HIGH>;
+		chg-gpios = <&gpio0 17 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+		chg-current-gpios = <&gpio0 13 GPIO_ACTIVE_HIGH>;
+		io-channels = <&adc 7>;
+		/* VBAT = V(P0.31) * 1510 / 510 */
+		battery-divider-num = <1510>;
+		battery-divider-den = <510>;
+	};
+};
+
+&adc {
+	#address-cells = <1>;
+	#size-cells = <0>;
+	status = "okay";
+
+	channel@7 {
+		reg = <7>;
+		zephyr,gain = "ADC_GAIN_1_6";
+		zephyr,reference = "ADC_REF_INTERNAL";
+		/* high impedance divider (~340 k): long acquisition time */
+		zephyr,acquisition-time = <ADC_ACQ_TIME(ADC_ACQ_TIME_MICROSECONDS, 40)>;
+		zephyr,input-positive = <NRF_SAADC_AIN7>;
+		zephyr,resolution = <12>;
+	};
+};
+
+/* unused peripherals off (power, and no pin conflicts) */
+&uart0 { status = "disabled"; };
+&i2c1 { status = "disabled"; };
+&spi2 { status = "disabled"; };
+&pwm0 { status = "disabled"; };

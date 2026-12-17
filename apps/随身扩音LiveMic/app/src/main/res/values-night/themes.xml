@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.LiveMic" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="appGroupedBackground">?attr/colorSurfaceContainerLowest</item>
+        <item name="appCardBackground">?attr/colorSurfaceContainerHigh</item>
+    </style>
+</resources>

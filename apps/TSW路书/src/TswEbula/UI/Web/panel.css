@@ -1,0 +1,567 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later
+ * Copyright (C) 2026 Galin — TSW 路书 */
+@font-face {
+  font-family: "Ebula CJK";
+  src: local("Source Han Sans CN Regular"), local("Source Han Sans CN"), local("Source Han Sans SC Regular"), local("Source Han Sans SC"), local("HarmonyOS Sans SC"), local("Microsoft YaHei UI");
+  font-weight: 400;
+  size-adjust: 92%;
+  unicode-range: U+2E80-2EFF, U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FF00-FFEF;
+}
+@font-face {
+  font-family: "Ebula CJK";
+  src: local("Source Han Sans CN Bold"), local("Source Han Sans SC Bold"), local("HarmonyOS Sans SC Bold"), local("Microsoft YaHei UI Bold");
+  font-weight: 700;
+  size-adjust: 92%;
+  unicode-range: U+2E80-2EFF, U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FF00-FFEF;
+}
+
+:root {
+  --latin: "Cascadia Mono", Consolas, Arial;
+  --cjk: "Ebula CJK", "Source Han Sans CN", "Source Han Sans SC", "HarmonyOS Sans SC", "Microsoft YaHei UI";
+  --line-1: 1px;
+  --line-2: 2px;
+  --line-3: 3px;
+  --line-4: 4px;
+  --frame: #434343;
+  --key-bg: #2e2e2e;
+  --key-fg: #efefef;
+  --paper: #eaeaea;
+  --ink: #101010;
+  --status-bg: #fff3cc;
+  --repeat-bg: #fff000;
+  --title-bg: #c8cad3;
+  --badge: #4a4a4a;
+  --warning: #b84300;
+  --la: darkorange;
+  --la-fill-opacity: 0.34;
+  --sign-end: #d80000;
+  --table-columns: 104px 52px 78px 30px 38px 30px 248px 34px 98px 88px;
+  --panel-w: 936; --panel-h: 752; --screen-x: 40; --screen-y: 76;
+  color-scheme: light;
+}
+:root.night { --frame: #000; --key-bg: #000; --key-fg: #ffa12e; }
+:root.dark {
+  --paper: #101010;
+  --ink: #eaeaea;
+  --status-bg: #001fcc;
+  --repeat-bg: #001fcc;
+  --title-bg: #2a2a2a;
+  --badge: #a6b4cc;
+  --warning: #ff9e44;
+  --la-fill-opacity: 0.42;
+  --sign-end: #ff453a;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; }
+body { background: var(--frame); color: var(--ink); font: 17px var(--latin), var(--cjk), sans-serif; user-select: none; }
+[hidden] { display: none !important; }
+button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+button:focus-visible { outline: 2px dashed currentColor; outline-offset: -5px; }
+.hard-keys button:focus, #soft-keys button:focus, .row-hit:focus, .list-row:focus { outline: none; }
+button:disabled { cursor: default; }
+
+#panel {
+  overflow: hidden;
+  position: absolute;
+  width: 936px;
+  height: 752px;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+}
+#screen {
+  position: absolute;
+  left: 40px;
+  top: 76px;
+  width: 800px;
+  height: 600px;
+  display: grid;
+  grid-template-rows: 38px 30px 450px 36px 46px;
+  outline: var(--line-3) solid #000;
+  background: var(--paper);
+}
+
+/* 外框硬键 */
+.hard-keys { position: absolute; display: flex; justify-content: space-between; }
+#top-keys, #bottom-keys { left: 40px; width: 800px; }
+#top-keys { top: 12px; }
+#bottom-keys { top: 688px; }
+#right-keys { left: 862px; top: 76px; height: 600px; flex-direction: column; }
+#bottom-keys, #soft-keys { display: grid; grid-template-columns: repeat(10, 68px); justify-content: space-evenly; }
+.hard-keys button {
+  display: flex;
+  align-items: flex-start;
+  width: 52px;
+  height: 52px;
+  padding: 4px 5px;
+  text-align: left;
+  background: var(--key-bg);
+  color: var(--key-fg);
+  border: 4px solid var(--key-fg);
+  border-radius: 9px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.hard-keys button.compact { font-size: 15px; padding: 5px 5px; letter-spacing: -0.3px; }
+.hard-keys .lit { background: var(--key-fg); color: var(--key-bg); }
+#top-keys button:nth-child(7), #top-keys button:nth-child(8) {
+  font-family: "Segoe UI Symbol", sans-serif;
+  padding: 3px 5px;
+}
+#top-keys button:nth-child(7) { font-size: 20px; line-height: 1.05; }
+#top-keys button:nth-child(8) { font-size: 22px; line-height: 0.96; }
+#right-keys button { font-size: 20px; padding: 4px 6px; }
+#right-keys .arrow { font: 700 22px/1 "Segoe UI Symbol", sans-serif; padding: 5px 5px; }
+#bottom-keys button { justify-self: center; font-size: 15px; padding: 4px 6px; }
+
+/* 表头：统一设备像素对齐 2px 边框，内部单线 2px 分隔 */
+#header {
+  display: grid;
+  grid-template-columns: 15% 1fr 20% 17%;
+  border: var(--line-2) solid var(--ink);
+  font-weight: 700;
+  font-size: 20px;
+}
+#header > span {
+  display: flex;
+  align-items: center;
+  padding-inline: 7px;
+  min-width: 0;
+}
+#header > span + span { border-left: var(--line-2) solid var(--ink); }
+#header .paused { background: #e00000; color: #fff; }
+
+/* 预告行：延续左右 2px 边框，内部 4px 竖线；三列自适应并在 JS 中按需缩字避免省略号截断 */
+#preview {
+  border-inline: var(--line-2) solid var(--ink);
+  border-bottom: var(--line-2) solid var(--ink);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  font-size: 15.5px;
+  font-weight: 700;
+}
+#preview > span {
+  display: flex;
+  align-items: center;
+  padding-inline: 8px;
+  min-width: 0;
+}
+#preview #slowdown { grid-column: 1; border-right: var(--line-4) solid var(--ink); }
+#preview #halt { grid-column: 3; border-left: var(--line-4) solid var(--ink); }
+#preview #la-preview { grid-column: 2; justify-content: center; text-align: center; }
+#preview #la-preview.active { background: var(--la); color: #101010; }
+
+#header > span, #preview > span, #status span, #toast,
+.popup-title, .list-row > span, .stop > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 主显示区：精确 450px（15 × 30px），左右 2px 内边框与上下无缝贯通 */
+#display, #page { position: relative; height: 100%; overflow: hidden; }
+#display::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset var(--line-2) 0 var(--ink), inset calc(var(--line-2) * -1) 0 var(--ink);
+  pointer-events: none;
+  z-index: 4;
+}
+#toast {
+  position: absolute;
+  inset: 8px 36px auto;
+  line-height: 30px;
+  padding-inline: 10px;
+  background: #282828eb;
+  color: #fff;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 700;
+  pointer-events: none;
+  z-index: 6;
+}
+#search-input { position: absolute; left: 4px; top: 3px; width: 1px; height: 24px; opacity: 0; padding: 0; border: 0; }
+.chart { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.chart-overlay { z-index: 3; }
+.timetable-row { display: grid; grid-template-columns: var(--table-columns); position: relative; z-index: 2; }
+.timetable-row > svg { display: block; overflow: hidden; pointer-events: none; }
+.row-hit { position: absolute; inset: 0 0 0 156px; border: 0; background: transparent; }
+
+.fill-ink { fill: var(--ink); }
+.fill-la { fill: var(--la); }
+.fill-la-known { fill: var(--la); fill-opacity: var(--la-fill-opacity); }
+.fill-la-hatch { fill: url(#la-hatch); }
+.graph-ink { fill: none; stroke: var(--ink); }
+.repeat-bg { fill: var(--repeat-bg); }
+svg text { fill: var(--ink); }
+.cjk { font-family: var(--cjk), var(--latin), sans-serif; }
+.symbol { font-family: "Arial Narrow", Arial, sans-serif; }
+.la-label { font-family: Arial, var(--cjk), sans-serif; font-weight: 700; letter-spacing: -0.4px; }
+.marker { fill: var(--ink); stroke: var(--paper); stroke-width: 2.5; stroke-linejoin: miter; paint-order: stroke fill; }
+.page-hint { position: absolute; left: 8px; top: 4px; font-size: 14px; font-weight: 700; pointer-events: none; z-index: 3; }
+
+/* 状态栏：四边完整 2px 边框，左右贯通全屏，顶边横跨 ESF 稳稳接住到发竖线 */
+#status {
+  display: grid;
+  grid-template-columns: 70% 56px 1fr;
+  align-items: stretch;
+  border: var(--line-2) solid var(--ink);
+  font-weight: 700;
+  font-size: 17px;
+}
+#status > span {
+  display: flex;
+  align-items: center;
+  padding-left: 8px;
+}
+#status-items {
+  display: grid;
+  grid-template-columns: minmax(122px, 1.35fr) .45fr .75fr .52fr .75fr 1.08fr;
+  align-items: center;
+  background: var(--status-bg);
+  border-right: var(--line-2) solid var(--ink);
+  padding-inline: 8px;
+}
+#status-items > span:last-child { text-align: right; }
+#status #badge {
+  justify-content: flex-end;
+  padding: 0 8px 0 4px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--badge);
+}
+#status #badge.warning { color: var(--warning); font-weight: 700; }
+
+/* 软键栏：68px 宽与底部硬键对齐，中德统一字号字重 */
+#soft-keys { align-items: center; background: #9da0ae; }
+#soft-keys button {
+  background: transparent;
+  color: #000;
+  border: var(--line-1) solid;
+  border-color: #fff #000 #000 #fff;
+  height: 32px;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 0 2px;
+  white-space: nowrap;
+}
+#soft-keys button:disabled { visibility: hidden; }
+
+/* 弹出页：匹配 450px 显示高度（32px 标题 + 418px 主体） */
+.popup-title {
+  display: flex;
+  align-items: center;
+  height: 32px;
+  padding-inline: 10px;
+  border-bottom: var(--line-2) solid var(--ink);
+  background: var(--title-bg);
+  font-size: 17px;
+  font-weight: 700;
+}
+.popup-body { position: relative; height: 418px; }
+.list-rows { display: grid; height: 100%; margin-inline: 2px; }
+.list-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: baseline;
+  align-content: center;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  padding-inline: 8px 14px;
+}
+.list-row > span:first-child { font-size: 16px; font-weight: 700; }
+.list-row > span:last-child { font-size: 15px; font-weight: 400; text-align: right; }
+.list-row.selected { color: var(--paper); background: var(--ink); }
+.list-thumb { position: absolute; right: 4px; width: 4px; border-radius: 2px; background: var(--ink); pointer-events: none; }
+.empty-list { padding: 10px 12px; font-size: 15.5px; }
+
+/* FSD 列车数据页 */
+.info { display: grid; grid-template-columns: 46% 54%; }
+.fields { border-right: var(--line-2) solid var(--ink); padding: 8px 8px 8px 10px; min-height: 0; overflow-y: auto; }
+.field {
+  display: grid;
+  grid-template-columns: 136px minmax(0, 1fr);
+  gap: 8px;
+  align-items: baseline;
+  min-height: 28px;
+  padding-block: 3px;
+  line-height: 1.3;
+  font-size: 15px;
+}
+:root[lang="de"] .field { grid-template-columns: 88px minmax(0, 1fr); }
+.field > span { overflow-wrap: anywhere; }
+.field > span:last-child { font-weight: 700; }
+.stops {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-start;
+  padding: 8px 12px 8px 10px;
+  min-height: 0;
+}
+.stops.has-more { padding-top: 28px; }
+.stop {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 56px 60px;
+  gap: 8px;
+  flex: 1 1 0;
+  max-height: 44px;
+  align-content: center;
+  align-items: baseline;
+  font-size: 15px;
+}
+.stop > span:not(:first-child) { text-align: right; }
+.stop > span:last-child, .stop:not(.pass) > span:first-child { font-weight: 700; }
+.more-stops { position: absolute; top: 6px; left: 10px; font-size: 13.5px; opacity: 0.78; }
+
+/* 时钟与空载页：允许长行正常换行，不再被省略号截断 */
+.clock-digits { padding: 26px 24px 18px; text-align: center; font-size: 64px; font-weight: 700; line-height: 1.1; }
+.clock-digits .f { display: inline-block; padding: 2px 8px; border: 2px solid transparent; border-radius: 6px; cursor: pointer; }
+.clock-digits .f:hover { border-color: rgba(128, 128, 128, .45); }
+.clock-digits .f.sel { background: rgba(128, 128, 128, .30); border-color: rgba(96, 96, 96, .75); }
+.clock-lines { padding: 8px 28px 0; line-height: 1.65; font-size: 15.5px; }
+.clock-lines > div { min-height: 26px; white-space: pre-wrap; }
+.clock-mode { margin-bottom: 14px; font-weight: 700; }
+.idle { padding: 20px 26px; line-height: 1.7; font-size: 15.5px; }
+.idle > div { min-height: 26px; white-space: pre-wrap; }
+
+/* ================= 样式：窄边框 + 长条键（theme-slim），现代数字（theme-modern，同样窄边框） =================
+   屏幕本体 800×600 不变；外框从 936×752 缩到 872×692，硬键改成长条 */
+:root.theme-slim, :root.theme-modern { --panel-w: 872; --panel-h: 692; --screen-x: 10; --screen-y: 46; }
+:root:is(.theme-slim, .theme-modern) #panel { width: 872px; height: 692px; }
+:root:is(.theme-slim, .theme-modern) #screen { left: 10px; top: 46px; }
+:root:is(.theme-slim, .theme-modern) #top-keys { left: 10px; top: 8px; width: 800px; height: 30px; }
+:root:is(.theme-slim, .theme-modern) #bottom-keys { left: 10px; top: 654px; width: 800px; height: 30px; }
+:root:is(.theme-slim, .theme-modern) #right-keys { left: 818px; top: 46px; width: 44px; height: 600px; }
+:root:is(.theme-slim, .theme-modern) .hard-keys button,
+:root:is(.theme-slim, .theme-modern) .hard-keys button.compact,
+:root:is(.theme-slim, .theme-modern) #top-keys button:nth-child(n),
+:root:is(.theme-slim, .theme-modern) #right-keys button,
+:root:is(.theme-slim, .theme-modern) #right-keys .arrow,
+:root:is(.theme-slim, .theme-modern) #bottom-keys button {
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  text-align: center;
+  letter-spacing: 0;
+  line-height: 1;
+}
+:root:is(.theme-slim, .theme-modern) #top-keys button { width: 80px; height: 30px; font-size: 15px; }
+:root:is(.theme-slim, .theme-modern) #top-keys button:nth-child(7),
+:root:is(.theme-slim, .theme-modern) #top-keys button:nth-child(8) { font-size: 18px; }
+:root:is(.theme-slim, .theme-modern) #bottom-keys button { width: 64px; height: 30px; font-size: 15px; }
+:root:is(.theme-slim, .theme-modern) #right-keys button { width: 44px; height: 92px; font-size: 18px; }
+:root:is(.theme-slim, .theme-modern) #right-keys .arrow { font-size: 19px; }
+
+/* 窄边框：保留原版黑灰实体键的味道，只是变扁、线变细 */
+:root.theme-slim .hard-keys button { border-width: 2px; border-radius: 6px; }
+
+/* 现代数字：深色哑光外框、扁平按键带蓝色高亮，表头/时钟用 Bahnschrift（DIN 风格数字） */
+:root.theme-modern {
+  --frame: #14161b;
+  --key-bg: #252932;
+  --key-fg: #e6e9ef;
+  --title-bg: #dde2ea;
+  --status-bg: #fff2c4;
+  --accent: #3b8cff;
+  --digital: Bahnschrift, "DIN Alternate", "Segoe UI", var(--latin);
+}
+:root.theme-modern.dark {
+  /* 深色屏幕照原版：状态栏、弹窗标题跟着变深，字保持浅色（不然白字压在浅黄底上看不清） */
+  --title-bg: #2a2a2a;
+  --status-bg: #001fcc;
+}
+:root.theme-modern.night { --frame: #000; --key-bg: #121212; --key-fg: #ffa12e; --accent: #ff8a00; }
+:root.theme-modern body { background: radial-gradient(120% 90% at 50% 0%, #20242c 0%, var(--frame) 70%); }
+:root.theme-modern.night body { background: #000; }
+:root.theme-modern .hard-keys button {
+  border: 1px solid #3a404c;
+  border-radius: 8px;
+  background: linear-gradient(#2b3039, var(--key-bg));
+  box-shadow: 0 1px 0 rgba(255,255,255,.06) inset, 0 2px 4px rgba(0,0,0,.45);
+  font-family: "Segoe UI Variable Display", "Segoe UI", var(--cjk), sans-serif;
+  font-weight: 600;
+  transition: background .12s, border-color .12s, transform .06s;
+}
+:root.theme-modern.night .hard-keys button { background: var(--key-bg); border-color: #3a2a12; box-shadow: none; }
+:root.theme-modern .hard-keys button:hover:not(:disabled) { border-color: var(--accent); }
+:root.theme-modern .hard-keys button:active:not(:disabled) { background: var(--accent); color: #fff; transform: translateY(1px); }
+:root.theme-modern .hard-keys button:disabled { opacity: .45; }
+:root.theme-modern .hard-keys .lit { background: var(--accent); color: #fff; border-color: var(--accent); }
+:root.theme-modern #screen {
+  outline: 0;
+  box-shadow: 0 0 0 1px #000, 0 0 0 4px #2a2f38, 0 10px 30px rgba(0,0,0,.55);
+}
+:root.theme-modern #header { font-family: var(--digital); font-weight: 600; font-size: 22px; }
+:root.theme-modern #header .paused { background: #d92d20; }
+:root.theme-modern #soft-keys { background: #2b3039; }
+:root.theme-modern #soft-keys button {
+  height: 30px;
+  border: 0;
+  border-radius: 5px;
+  background: #3d4350;
+  color: #f2f4f8;
+  font-family: "Segoe UI Variable Display", "Segoe UI", var(--cjk), sans-serif;
+  font-weight: 600;
+}
+:root.theme-modern #soft-keys button:active { background: var(--accent); }
+:root.theme-modern .popup-title { box-shadow: inset 4px 0 0 var(--accent); }
+:root.theme-modern .clock-digits { font-family: var(--digital); font-weight: 600; font-size: 76px; letter-spacing: 2px; }
+:root.theme-modern .clock-digits .f.sel { background: rgba(59,140,255,.16); border-color: var(--accent); }
+:root.theme-modern .list-row.selected { background: #1f2937; color: #f2f4f8; }
+:root.theme-modern.dark .list-row.selected { background: #3b8cff; color: #fff; }
+/* 现代数字：全屏拉丁字母和数字改用 Bahnschrift（中文仍走思源黑体；限速牌/La 标签保持原字体） */
+:root.theme-modern #screen,
+:root.theme-modern svg text:not(.symbol):not(.la-label) { font-family: var(--digital), var(--cjk), sans-serif; }
+:root.theme-modern #status { font-weight: 600; }
+:root.theme-modern #preview { font-weight: 600; }
+:root.theme-modern #screen, :root.theme-modern svg text { font-variant-numeric: tabular-nums; }
+
+/* 现代数字 v2：去掉底排数字键（软键在屏幕里直接点）；右侧改成贴着屏幕的数字化触控条（图标 + 小字说明） */
+:root.theme-modern { --panel-h: 656; }
+:root.theme-modern #panel { height: 656px; }
+:root.theme-modern #bottom-keys { display: none; }
+:root.theme-modern #right-keys {
+  left: 816px; width: 48px;
+  justify-content: stretch;
+  gap: 0;
+  padding: 4px 0;
+  background: linear-gradient(#1d2129, #171a20);
+  border: 1px solid #2c313b;
+  border-radius: 10px;
+  box-shadow: 0 1px 0 rgba(255,255,255,.04) inset, 0 8px 20px rgba(0,0,0,.45);
+}
+:root.theme-modern #right-keys button,
+:root.theme-modern #right-keys .arrow {
+  flex: 1 1 0;
+  width: 100%;
+  height: auto;
+  flex-direction: column;
+  gap: 6px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #cfd6e2;
+  font: 600 20px/1 "Segoe UI Symbol", "Segoe UI", sans-serif;
+  transform: none;
+}
+:root.theme-modern #right-keys button + button { border-top: 1px solid #2a2f39; }
+:root.theme-modern #right-keys button::after {
+  font: 600 11px/1 "Segoe UI Variable Text", "Segoe UI", var(--cjk), sans-serif;
+  color: #7f8a9c;
+  letter-spacing: .5px;
+}
+:root.theme-modern #right-keys button:nth-child(1)::after { content: "返回"; }
+:root.theme-modern #right-keys button:nth-child(2)::after { content: "上页"; }
+:root.theme-modern #right-keys button:nth-child(3)::after { content: "下页"; }
+:root.theme-modern #right-keys button:nth-child(4)::after { content: "上移"; }
+:root.theme-modern #right-keys button:nth-child(5)::after { content: "下移"; }
+:root.theme-modern #right-keys button:nth-child(6)::after { content: "确定"; }
+:root.theme-modern[lang="de"] #right-keys button:nth-child(1)::after { content: "Zurück"; }
+:root.theme-modern[lang="de"] #right-keys button:nth-child(2)::after { content: "Seite"; }
+:root.theme-modern[lang="de"] #right-keys button:nth-child(3)::after { content: "Seite"; }
+:root.theme-modern[lang="de"] #right-keys button:nth-child(4)::after { content: "auf"; }
+:root.theme-modern[lang="de"] #right-keys button:nth-child(5)::after { content: "ab"; }
+:root.theme-modern[lang="de"] #right-keys button:nth-child(6)::after { content: "OK"; }
+:root.theme-modern #right-keys button:nth-child(1) { color: #ff8a80; }
+:root.theme-modern #right-keys button:nth-child(6) { color: #7ee2a8; }
+:root.theme-modern #right-keys button:hover { background: rgba(59,140,255,.10); color: #fff; }
+:root.theme-modern #right-keys button:hover::after { color: #b9c6dc; }
+:root.theme-modern #right-keys button:active { background: rgba(59,140,255,.28); color: #fff; transform: none; }
+:root.theme-modern #right-keys button:first-child { border-radius: 9px 9px 0 0; }
+:root.theme-modern #right-keys button:last-child { border-radius: 0 0 9px 9px; }
+:root.theme-modern.night #right-keys { background: #000; border-color: #3a2a12; box-shadow: none; }
+:root.theme-modern.night #right-keys button { color: #ffa12e; }
+:root.theme-modern.night #right-keys button::after { color: #a56a1e; }
+:root.theme-modern.night #right-keys button + button { border-top-color: #2a1d0c; }
+
+/* 现代数字 v3：软键栏是屏幕的一部分（浅色、和纸面连成一体），不再像外框上的一排实体键 */
+:root.theme-modern #soft-keys { background: var(--paper); border-top: 0; }
+:root.theme-modern #soft-keys button {
+  height: 32px;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid rgba(128, 128, 128, .45);
+}
+:root.theme-modern #soft-keys button:hover { background: rgba(59, 140, 255, .10); border-color: var(--accent); }
+:root.theme-modern #soft-keys button:active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* 现代数字 v4：整栏去掉屏幕里的软键栏（屏幕 800×554），软键挪到顶排左边，系统键缩成右边一组小方键 */
+:root.theme-modern { --panel-h: 610; }
+:root.theme-modern #panel { height: 610px; }
+:root.theme-modern #screen { height: 554px; grid-template-rows: 38px 30px 450px 36px; }
+:root.theme-modern #right-keys { height: 554px; }
+:root.theme-modern #top-keys { left: 462px; width: 348px; height: 32px; }
+/* 9 个键（第 6 个是「校准」）挤在原来 8 个的宽度里：9×35 + 8×4 = 347，左边软键栏不用动 */
+:root.theme-modern #top-keys button { width: 35px; height: 32px; font-size: 13px; }
+:root.theme-modern #top-keys { justify-content: flex-end; gap: 4px; }
+:root.theme-modern #top-keys button:nth-child(7),
+:root.theme-modern #top-keys button:nth-child(8) { font-size: 16px; }
+:root.theme-modern #soft-keys {
+  position: absolute;
+  left: 10px; top: 8px; width: 444px; height: 32px;
+  display: flex; gap: 4px; align-items: stretch; justify-content: flex-start;
+  background: transparent;
+}
+:root.theme-modern #soft-keys button {
+  height: 32px; min-width: 40px; padding: 0 10px;
+  border: 1px solid #3a404c; border-radius: 8px;
+  background: linear-gradient(#323845, #272c35);
+  color: #f2f4f8;
+  font: 600 13px/1 "Segoe UI Variable Display", "Segoe UI", var(--cjk), sans-serif;
+  box-shadow: 0 1px 0 rgba(255,255,255,.06) inset, 0 2px 4px rgba(0,0,0,.45);
+}
+:root.theme-modern #soft-keys button:disabled { display: none; }
+:root.theme-modern #soft-keys button:hover { border-color: var(--accent); background: linear-gradient(#323845, #272c35); }
+:root.theme-modern #soft-keys button:active { background: var(--accent); color: #fff; border-color: var(--accent); }
+:root.theme-modern.night #soft-keys button { background: #121212; border-color: #3a2a12; color: #ffa12e; box-shadow: none; }
+
+/* ===== 三种样式整体比例统一为经典 936:752（≈1.245） ===== */
+/* 窄边框：880×707 */
+:root.theme-slim { --panel-w: 880; --panel-h: 707; --screen-x: 12; --screen-y: 52; }
+:root.theme-slim #panel { width: 880px; height: 707px; }
+:root.theme-slim #screen { left: 12px; top: 52px; }
+:root.theme-slim #top-keys { left: 12px; top: 12px; height: 32px; }
+:root.theme-slim #top-keys button { height: 32px; }
+:root.theme-slim #bottom-keys { left: 12px; top: 660px; height: 32px; }
+:root.theme-slim #bottom-keys button { height: 32px; }
+:root.theme-slim #right-keys { left: 822px; top: 52px; width: 46px; }
+:root.theme-slim #right-keys button { width: 46px; }
+
+/* 现代数字：872×700，屏幕加高 90px = 正文多 3 行（18 行 × 30px），列表/弹窗跟着变高 */
+:root.theme-modern { --panel-h: 700; }
+:root.theme-modern #panel { height: 700px; }
+:root.theme-modern #screen { height: 644px; grid-template-rows: 38px 30px 540px 36px; }
+:root.theme-modern #right-keys { height: 644px; }
+:root.theme-modern .popup-body { height: 508px; }
+/* 右上角填满：顶排系统键一直排到右侧触控条的右边沿 */
+:root.theme-modern #top-keys { left: 462px; width: 402px; }
+:root.theme-modern #top-keys button { width: auto; flex: 1 1 0; }
+
+/* 现代数字：数字键只在要输数字时出现——选线路/选车次时，软键（此时是 1–0）从顶排挪到屏幕下方，变成浮起的数字键条 */
+:root.theme-modern.numpad #soft-keys {
+  left: 103px; top: 596px; width: 614px; height: 50px;
+  padding: 6px; gap: 6px; z-index: 10;
+  background: rgba(22, 25, 31, .94);
+  border: 1px solid #3a404c; border-radius: 12px;
+  box-shadow: 0 10px 28px rgba(0,0,0,.45);
+}
+:root.theme-modern.numpad #soft-keys button {
+  flex: 1 1 0; height: 36px; min-width: 0; padding: 0;
+  font: 600 19px/1 var(--digital);
+  font-variant-numeric: tabular-nums;
+}
+:root.theme-modern.numpad .popup-body { padding-bottom: 62px; }
+
+/* C 键没东西可退时置灰（正文没翻页、没有弹出页） */
+#right-keys button:disabled { opacity: .45; }
+:root.theme-modern #right-keys button:disabled,
+:root.theme-modern #right-keys button:disabled:hover { background: transparent; color: #cfd6e2; opacity: .35; }

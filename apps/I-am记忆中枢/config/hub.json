@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "agents": [
+    {"id": "codex", "token_env": "HUB_TOKEN_CODEX", "demo_token": "placeholder-demo-codex", "shared": "writer", "manage_projects": true},
+    {"id": "claude", "token_env": "HUB_TOKEN_CLAUDE", "demo_token": "placeholder-demo-claude", "shared": "writer", "manage_projects": false},
+    {"id": "zcode", "token_env": "HUB_TOKEN_ZCODE", "demo_token": "placeholder-demo-zcode", "shared": "writer", "manage_projects": false},
+    {"id": "reviewer", "token_env": "HUB_TOKEN_REVIEWER", "demo_token": "placeholder-demo-reviewer", "shared": "reader", "manage_projects": false},
+    {"id": "owner", "token_env": "HUB_TOKEN_OWNER", "demo_token": "placeholder-demo-owner", "shared": "writer", "manage_projects": true, "owner": true}
+  ],
+  "projects": [
+    {"id": "personal-ai-hub", "name": "Personal AI Hub", "summary": "第一阶段：本地共享记忆、项目空间、身份与权限；后续通过 MemoryAdapter 接入 Mem0，通过 Task/SecretProvider 扩展协作和密钥使用。", "members": {"codex": "writer", "claude": "writer", "zcode": "writer", "reviewer": "reader"}},
+    {"id": "isolation-lab", "name": "隔离验证空间", "summary": "仅 codex 可访问的合成验收项目；用于验证跨项目数据边界。", "members": {"codex": "writer"}}
+  ]
+}

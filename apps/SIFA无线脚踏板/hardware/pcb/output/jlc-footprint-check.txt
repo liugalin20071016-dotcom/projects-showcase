@@ -1,0 +1,103 @@
+JLC footprint check (EasyEDA preview SVGs linked from LCSC product pages, fetched 2026-12-13)
+pad-centre offsets come from different pad-length choices; < 0.35 mm is fine for placement.
+
+== C17209540  JLC package BULETM-SMD_L22.5-W17.8102010448  <->  SIFA_JLC.pretty:XIAO_nRF52840_SMD_JLC
+   JLC pad  16 (  5.687,  8.891)  ->  KiCad pad  22 (  5.688,  8.898)  d=0.007 mm
+   JLC pad  15 (  3.782,  8.891)  ->  KiCad pad  21 (  3.783,  8.898)  d=0.007 mm
+   JLC pad  14 (  8.082, -7.959)  ->  KiCad pad  14 (  8.082, -7.959)  d=0.000 mm
+   JLC pad  13 (  8.082, -5.419)  ->  KiCad pad  13 (  8.082, -5.419)  d=0.000 mm
+   JLC pad  12 (  8.082, -2.879)  ->  KiCad pad  12 (  8.082, -2.879)  d=0.000 mm
+   JLC pad  11 (  8.082, -0.339)  ->  KiCad pad  11 (  8.082, -0.339)  d=0.000 mm
+   JLC pad  10 (  8.082,  2.201)  ->  KiCad pad  10 (  8.082,  2.201)  d=0.000 mm
+   JLC pad   9 (  8.082,  4.741)  ->  KiCad pad   9 (  8.082,  4.741)  d=0.000 mm
+   JLC pad   8 (  8.082,  7.281)  ->  KiCad pad   8 (  8.082,  7.281)  d=0.000 mm
+   JLC pad   1 ( -8.083, -7.959)  ->  KiCad pad   1 ( -8.082, -7.959)  d=0.001 mm
+   JLC pad   2 ( -8.083, -5.419)  ->  KiCad pad   2 ( -8.082, -5.419)  d=0.001 mm
+   JLC pad   3 ( -8.083, -2.879)  ->  KiCad pad   3 ( -8.082, -2.879)  d=0.001 mm
+   JLC pad   4 ( -8.083, -0.339)  ->  KiCad pad   4 ( -8.082, -0.339)  d=0.001 mm
+   JLC pad   5 ( -8.083,  2.201)  ->  KiCad pad   5 ( -8.082,  2.201)  d=0.001 mm
+   JLC pad   6 ( -8.083,  4.741)  ->  KiCad pad   6 ( -8.082,  4.741)  d=0.001 mm
+   JLC pad   7 ( -8.083,  7.281)  ->  KiCad pad   7 ( -8.082,  7.281)  d=0.001 mm
+   JLC pad  19 (  1.242, -6.349)  ->  KiCad pad  18 (  1.242, -6.367)  d=0.019 mm
+   JLC pad  21 (  1.242, -8.889)  ->  KiCad pad  16 (  1.242, -8.908)  d=0.019 mm
+   JLC pad  22 ( -1.298, -8.889)  ->  KiCad pad  15 ( -1.298, -8.908)  d=0.019 mm
+   JLC pad  20 ( -1.298, -6.349)  ->  KiCad pad  17 ( -1.298, -6.367)  d=0.019 mm
+   JLC pad  18 ( -4.473, -2.539)  ->  KiCad pad  20 ( -4.473, -2.558)  d=0.019 mm
+   JLC pad  17 ( -4.473, -0.634)  ->  KiCad pad  19 ( -4.473, -0.652)  d=0.019 mm
+   worst pad-centre offset 0.019 mm -> OK (rotation 0 = JLC rotation 0)
+== C17401557  JLC package COMM-SMD_L21.0-W17.8-P2.54_102010469  <->  SIFA_JLC.pretty:XIAO_nRF52840_SMD_JLC
+   JLC pad   8 (  8.374,  7.286)  ->  KiCad pad   8 (  8.082,  7.281)  d=0.292 mm
+   JLC pad   9 (  8.374,  4.746)  ->  KiCad pad   9 (  8.082,  4.741)  d=0.292 mm
+   JLC pad  10 (  8.374,  2.206)  ->  KiCad pad  10 (  8.082,  2.201)  d=0.292 mm
+   JLC pad  11 (  8.374, -0.334)  ->  KiCad pad  11 (  8.082, -0.339)  d=0.292 mm
+   JLC pad  12 (  8.374, -2.874)  ->  KiCad pad  12 (  8.082, -2.879)  d=0.292 mm
+   JLC pad  13 (  8.374, -5.414)  ->  KiCad pad  13 (  8.082, -5.419)  d=0.292 mm
+   JLC pad  14 (  8.374, -7.954)  ->  KiCad pad  14 (  8.082, -7.959)  d=0.292 mm
+   JLC pad   1 ( -8.375, -7.954)  ->  KiCad pad   1 ( -8.082, -7.959)  d=0.293 mm
+   JLC pad   2 ( -8.375, -5.414)  ->  KiCad pad   2 ( -8.082, -5.419)  d=0.293 mm
+   JLC pad   3 ( -8.375, -2.874)  ->  KiCad pad   3 ( -8.082, -2.879)  d=0.293 mm
+   JLC pad   4 ( -8.375, -0.334)  ->  KiCad pad   4 ( -8.082, -0.339)  d=0.293 mm
+   JLC pad   5 ( -8.375,  2.206)  ->  KiCad pad   5 ( -8.082,  2.201)  d=0.293 mm
+   JLC pad   6 ( -8.375,  4.746)  ->  KiCad pad   6 ( -8.082,  4.741)  d=0.293 mm
+   JLC pad   7 ( -8.375,  7.286)  ->  KiCad pad   7 ( -8.082,  7.281)  d=0.293 mm
+   JLC pad  22 (  1.323, -6.363)  ->  KiCad pad  18 (  1.242, -6.367)  d=0.081 mm
+   JLC pad  20 (  1.323, -8.903)  ->  KiCad pad  16 (  1.242, -8.908)  d=0.081 mm
+   JLC pad  19 ( -1.217, -8.903)  ->  KiCad pad  15 ( -1.298, -8.908)  d=0.081 mm
+   JLC pad  21 ( -1.217, -6.363)  ->  KiCad pad  17 ( -1.298, -6.367)  d=0.081 mm
+   JLC pad  15 ( -4.445, -0.648)  ->  KiCad pad  19 ( -4.473, -0.652)  d=0.028 mm
+   JLC pad  16 ( -4.445, -2.553)  ->  KiCad pad  20 ( -4.473, -2.558)  d=0.028 mm
+   JLC pad  18 (  5.768,  8.902)  ->  KiCad pad  22 (  5.688,  8.898)  d=0.081 mm
+   JLC pad  17 (  3.863,  8.902)  ->  KiCad pad  21 (  3.783,  8.898)  d=0.081 mm
+   worst pad-centre offset 0.293 mm -> OK (rotation 0 = JLC rotation 0)
+== C431540  JLC package SW-TH_MSK12C02  <->  SIFA_JLC.pretty:SW_SPDT_MSK12C02_JLC
+   JLC pad   4 (  3.601, -0.599)  ->  KiCad pad  SH (  3.675, -0.549)  d=0.089 mm
+   JLC pad   4 (  3.601,  1.699)  ->  KiCad pad  SH (  3.675,  1.651)  d=0.088 mm
+   JLC pad   4 ( -3.600,  1.699)  ->  KiCad pad  SH ( -3.675,  1.651)  d=0.089 mm
+   JLC pad   4 ( -3.600, -0.599)  ->  KiCad pad  SH ( -3.675, -0.549)  d=0.090 mm
+   JLC pad   3 (  2.250, -1.699)  ->  KiCad pad   3 (  2.250, -1.399)  d=0.300 mm
+   JLC pad   2 (  0.751, -1.699)  ->  KiCad pad   2 (  0.750, -1.399)  d=0.300 mm
+   JLC pad   1 ( -2.249, -1.699)  ->  KiCad pad   1 ( -2.250, -1.399)  d=0.300 mm
+   worst pad-centre offset 0.300 mm -> OK (rotation 0 = JLC rotation 0)
+== C2681567  JLC package SW-SMD_MSK13C02-SZ  <->  SIFA_JLC.pretty:SW_SP3T_MSK13C02_JLC
+   JLC pad   5 ( -5.299, -0.973)  ->  KiCad pad   - ( -5.300, -0.973)  d=0.001 mm
+   JLC pad   6 (  5.301, -0.973)  ->  KiCad pad   - (  5.300, -0.973)  d=0.001 mm
+   JLC pad   5 ( -5.299,  1.526)  ->  KiCad pad   - ( -5.300,  1.526)  d=0.001 mm
+   JLC pad   6 (  5.301,  1.526)  ->  KiCad pad   - (  5.300,  1.526)  d=0.001 mm
+   JLC pad   4 (  2.999, -1.525)  ->  KiCad pad   4 (  3.000, -1.525)  d=0.001 mm
+   JLC pad   3 (  1.501, -1.525)  ->  KiCad pad   3 (  1.500, -1.525)  d=0.001 mm
+   JLC pad   2 ( -1.499, -1.525)  ->  KiCad pad   2 ( -1.500, -1.525)  d=0.001 mm
+   JLC pad   1 ( -3.000, -1.525)  ->  KiCad pad   1 ( -3.000, -1.525)  d=0.000 mm
+   worst pad-centre offset 0.001 mm -> OK (rotation 0 = JLC rotation 0)
+== C160352  JLC package CONN-SMD_B2B-PH-SM4-TB-LF-SN  <->  SIFA_JLC.pretty:JST_PH_B2B-PH-SM4-TB_Vertical_JLC
+   JLC pad   2 ( -0.998, -1.156)  ->  KiCad pad   2 ( -1.000, -1.125)  d=0.031 mm
+   JLC pad   1 (  1.003, -1.156)  ->  KiCad pad   1 (  1.000, -1.125)  d=0.031 mm
+   JLC pad   3 ( -3.350,  1.155)  ->  KiCad pad  MP ( -3.400,  1.125)  d=0.058 mm
+   JLC pad   4 (  3.350,  1.155)  ->  KiCad pad  MP (  3.400,  1.125)  d=0.058 mm
+   worst pad-centre offset 0.058 mm -> OK (rotation 0 = JLC rotation 0)
+== C15127  JLC package SOT-23_L2.9-W1.3-P1.90-LS2.4-BR  <->  SIFA_JLC.pretty:SOT-23_JLC
+   JLC pad   2 (  1.149, -0.950)  ->  KiCad pad   2 (  0.938, -0.950)  d=0.212 mm
+   JLC pad   3 ( -1.149,  0.000)  ->  KiCad pad   3 ( -0.938,  0.000)  d=0.212 mm
+   JLC pad   1 (  1.149,  0.950)  ->  KiCad pad   1 (  0.938,  0.950)  d=0.212 mm
+   worst pad-centre offset 0.212 mm -> OK (rotation 0 = JLC rotation 0)
+== C474892  JLC package CONN-TH_P3.50_KF350-3.5-2P  <->  SIFA_JLC.pretty:TerminalBlock_KF350-3.5-2P_JLC
+   JLC pad   1 ( -1.750,  0.000)  ->  KiCad pad   1 ( -1.750,  0.000)  d=0.000 mm
+   JLC pad   2 (  1.750,  0.000)  ->  KiCad pad   2 (  1.750,  0.000)  d=0.000 mm
+   worst pad-centre offset 0.000 mm -> OK (rotation 0 = JLC rotation 0)
+== C318884  JLC package SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5  <->  Button_Switch_SMD.pretty:SW_Push_1P1T_XKB_TS-1187A
+   JLC pad   1 ( -3.000, -1.849)  ->  KiCad pad   1 ( -3.000, -1.875)  d=0.026 mm
+   JLC pad   2 (  3.000, -1.849)  ->  KiCad pad   1 (  3.000, -1.875)  d=0.026 mm
+   JLC pad   3 ( -3.000,  1.849)  ->  KiCad pad   2 ( -3.000,  1.875)  d=0.026 mm
+   JLC pad   4 (  3.000,  1.849)  ->  KiCad pad   2 (  3.000,  1.875)  d=0.026 mm
+   worst pad-centre offset 0.026 mm -> OK (rotation 0 = JLC rotation 0)
+== C20884  JLC package SOD-323_L1.8-W1.3-LS2.5-BI  <->  Diode_SMD.pretty:D_SOD-323
+   JLC pad   1 ( -1.118,  0.000)  ->  KiCad pad   1 ( -1.050,  0.000)  d=0.068 mm
+   JLC pad   2 (  1.118,  0.000)  ->  KiCad pad   2 (  1.050,  0.000)  d=0.068 mm
+   worst pad-centre offset 0.068 mm -> OK (rotation 0 = JLC rotation 0)
+== C21190  JLC package R0603  <->  Resistor_SMD.pretty:R_0603_1608Metric
+   JLC pad   2 (  0.754,  0.000)  ->  KiCad pad   2 (  0.825,  0.000)  d=0.071 mm
+   JLC pad   1 ( -0.754,  0.000)  ->  KiCad pad   1 ( -0.825,  0.000)  d=0.071 mm
+   worst pad-centre offset 0.071 mm -> OK (rotation 0 = JLC rotation 0)
+== C14663  JLC package C0603  <->  Capacitor_SMD.pretty:C_0603_1608Metric
+   JLC pad   2 (  0.701,  0.000)  ->  KiCad pad   2 (  0.775,  0.000)  d=0.074 mm
+   JLC pad   1 ( -0.701,  0.000)  ->  KiCad pad   1 ( -0.775,  0.000)  d=0.074 mm
+   worst pad-centre offset 0.074 mm -> OK (rotation 0 = JLC rotation 0)

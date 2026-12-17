@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personal AI Hub · 记忆管理</title>
+  <link rel="stylesheet" href="/assets/manager.css">
+  <script src="/assets/manager.js" defer></script>
+</head>
+<body>
+  <div class="layout">
+    <aside>
+      <div class="brand">I-am<span>Personal AI Hub</span></div>
+      <nav aria-label="记忆导航">
+        <p class="nav-label">记忆空间</p>
+        <button class="nav active" data-category="all" aria-pressed="true">所有记忆</button>
+        <button class="nav" data-category="shared" aria-pressed="false">共享记忆</button>
+        <button class="nav" data-category="agent" aria-pressed="false">Agent 私有记忆</button>
+        <button class="nav" data-category="project" aria-pressed="false">项目空间</button>
+        <p class="nav-label nav-divider">记录状态</p>
+        <button class="nav active" data-status="active" aria-pressed="true">正在使用</button>
+        <button class="nav" data-status="archived" aria-pressed="false">回收站</button>
+        <button class="nav" data-status="superseded" aria-pressed="false">旧版本</button>
+        <button class="nav" data-status="all" aria-pressed="false">全部记录</button>
+      </nav>
+      <a class="service-link" href="/health" target="_blank" rel="noopener">服务状态 ↗</a>
+      <p class="local-note">仅在你的电脑运行<br>127.0.0.1</p>
+    </aside>
+    <main>
+      <header><div><p class="eyebrow">YOUR LOCAL MEMORY</p><h1>记忆，由你管理。</h1><p class="intro">分空间查看，随时更正，并决定哪些 Agent 可以看见。</p></div><div class="connection" id="connection">正在连接</div></header>
+      <section id="signin" class="notice" hidden><h2>打开你的管理入口</h2><p>双击 <strong>D:\Agent\I-am\Manage.cmd</strong>，即可用当前 Windows 用户安全登录。无需输入或复制密钥。</p><p>登录会话保留一小时，服务重启后需重新打开入口。</p></section>
+      <section id="workspace" hidden>
+        <div class="toolbar">
+          <label class="search-label"><span>搜索内容</span><input id="query" type="search" placeholder="搜索内容、关键词或标签"></label>
+          <label><span id="scope-label">具体空间</span><select id="scope" aria-label="具体空间"><option value="">所有空间</option></select></label>
+          <button id="refresh" class="primary">查询</button>
+          <button id="clear-filters" class="quiet">重置筛选</button>
+        </div>
+        <div class="state-tabs" role="group" aria-label="查看状态">
+          <button data-status="active" aria-pressed="true">正在使用</button>
+          <button data-status="archived" aria-pressed="false">回收站</button>
+          <button data-status="superseded" aria-pressed="false">旧版本</button>
+          <button data-status="all" aria-pressed="false">全部记录</button>
+        </div>
+        <div class="list-heading"><div><p id="filter-summary" class="breadcrumb">所有记忆 · 正在使用</p><div class="title-row"><h2 id="list-title">正在使用的记忆</h2><span id="count"></span></div></div><button id="logout" class="quiet">退出管理</button></div>
+        <div id="message" role="status" hidden></div>
+        <div id="memories" aria-live="polite"></div>
+        <div class="pagination"><button id="previous" class="quiet">上一页</button><span id="page"></span><button id="next" class="quiet">下一页</button></div>
+        <p class="footnote">更正保留旧版本。回收站不参与日常检索，可以恢复，原文仍存在于数据库及已有备份中。可见 Agent 设置作用于整条记忆的所有版本，你作为所有者始终可以管理。</p>
+      </section>
+      <footer>Personal AI Hub · 本地存储 · 所有者管理</footer>
+    </main>
+  </div>
+  <dialog id="editor"><form id="edit-form"><div class="dialog-header"><h2>更正这条记忆</h2><button type="button" id="close-editor" class="quiet">关闭</button></div><p>新内容成为当前版本，原记录保留在“旧版本”中，可见 Agent 设置保持不变。</p><label><span>记忆内容</span><textarea id="edit-content" rows="7" maxlength="16000" required></textarea></label><label><span>更正来源或说明</span><input id="edit-source" value="owner-correction" maxlength="1024" required></label><p id="edit-error" class="error" hidden></p><div class="dialog-actions"><button type="submit" class="primary">保存新版本</button></div></form></dialog>
+  <dialog id="recycle-confirm"><h2>移到回收站？</h2><p>这条记忆将从日常搜索与上下文中移除。你可以在回收站中恢复。</p><div class="dialog-actions"><button id="cancel-recycle" class="quiet">取消</button><button id="confirm-recycle" class="danger">移到回收站</button></div></dialog>
+  <dialog id="visibility-editor"><form id="visibility-form">
+    <div class="dialog-header"><h2>谁可以看见这条记忆？</h2><button type="button" id="close-visibility" class="quiet">关闭</button></div>
+    <p id="visibility-preview" class="record-preview"></p>
+    <fieldset class="visibility-modes"><legend>可见范围</legend>
+      <label class="radio-row"><input type="radio" name="visibility-mode" value="inherit" checked><span>遵循空间权限 <small>保持共享、私有或项目的原有访问规则</small></span></label>
+      <label class="radio-row"><input type="radio" name="visibility-mode" value="selected"><span>只给指定 Agent <small>勾选一个或几个；未勾选的 Agent 看不见</small></span></label>
+      <label class="radio-row"><input type="radio" name="visibility-mode" value="owner"><span>仅自己管理 <small>所有 Agent 都看不见，仅所有者可管理</small></span></label>
+    </fieldset>
+    <fieldset id="agent-options" hidden><legend>选择可见 Agent</legend><div id="agent-choices"></div></fieldset>
+    <p class="permission-note">名单只能收窄空间权限，不能越过私有或项目边界。设置同时应用于当前内容、旧版本和回收站；更正后继续保持。你作为所有者始终可见，已有备份不会被改写。</p>
+    <p id="visibility-error" class="error" hidden></p>
+    <div class="dialog-actions"><button type="submit" class="primary">保存可见范围</button></div>
+  </form></dialog>
+</body>
+</html>

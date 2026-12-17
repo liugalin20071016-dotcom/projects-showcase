@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  :root { color-scheme: light dark; --bg: #f2f2f7; --card: #fff; --text: #1c1c1e; --sub: #6e6e73; --line: #e5e5ea; --accent: #007aff; --green: #34c759; --red: #ff3b30; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #1c1c1e; --card: #2c2c2e; --text: #f2f2f7; --sub: #98989d; --line: #3a3a3c; --accent: #0a84ff; --green: #30d158; --red: #ff453a; }
+  }
+  body { margin: 0; width: 280px; padding: 16px; background: var(--bg); color: var(--text); font: 13px/1.4 "Segoe UI", "Microsoft YaHei UI", sans-serif; }
+  h1 { font-size: 15px; font-weight: 600; margin: 0 0 4px; }
+  #state { color: var(--sub); margin-bottom: 12px; min-height: 54px; }
+  #state.on { color: var(--green); }
+  .card { background: var(--card); border-radius: 10px; padding: 0 12px; margin-bottom: 12px; }
+  .row { display: flex; align-items: center; justify-content: space-between; height: 40px; }
+  .row + .row { border-top: 1px solid var(--line); }
+  input { width: 64px; padding: 4px 6px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: var(--text); font: inherit; text-align: right; }
+  .hint { color: var(--sub); font-size: 11px; margin: -6px 0 12px 4px; }
+  button { width: 100%; height: 32px; border: 0; border-radius: 8px; font: inherit; font-weight: 600; cursor: pointer; }
+  #toggle { background: var(--accent); color: #fff; }
+  #toggle.stop { background: var(--red); }
+  #now { margin-top: 8px; background: transparent; color: var(--accent); font-weight: 400; }
+  #msg { color: var(--sub); font-size: 11px; margin-top: 6px; min-height: 14px; }
+</style>
+</head>
+<body>
+  <h1>定时上下翻页</h1>
+  <div id="state">读取中…</div>
+  <div class="card">
+    <div class="row"><span>间隔（分钟）</span><input id="minutes" type="number" min="0.5" step="0.5" value="3"></div>
+    <div class="row"><span>每次翻动（像素）</span><input id="px" type="number" min="0" step="50" value="0"></div>
+  </div>
+  <div class="hint">像素填 0 = 翻大半屏。先向下，再向上，交替循环。</div>
+  <button id="toggle">开始</button>
+  <button id="now">现在翻一下（测试）</button>
+  <div id="msg"></div>
+  <script src="popup.js"></script>
+</body>
+</html>

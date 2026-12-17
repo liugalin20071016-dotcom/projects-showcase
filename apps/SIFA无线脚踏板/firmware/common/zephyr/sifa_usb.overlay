@@ -1,0 +1,30 @@
+/*
+ * SIFA Wireless - USB functions shared by transmitter and receiver:
+ *  hid_kbd: boot keyboard (8 byte input report), LED output via control pipe
+ *  hid_cfg: vendor-defined HID (usage page 0xFF00), 64 byte in/out, for WebHID
+ * The board's CDC ACM console is disabled (it would show up as a COM port and costs
+ * power); debug builds log to UART pins instead, see debug.conf.
+ */
+/ {
+	hid_kbd: hid_kbd {
+		compatible = "zephyr,hid-device";
+		label = "SIFA Keyboard";
+		protocol-code = "keyboard";
+		in-report-size = <8>;
+		in-polling-period-us = <1000>;
+	};
+
+	hid_cfg: hid_cfg {
+		compatible = "zephyr,hid-device";
+		label = "SIFA Config";
+		protocol-code = "none";
+		in-report-size = <64>;
+		in-polling-period-us = <2000>;
+		out-report-size = <64>;
+		out-polling-period-us = <2000>;
+	};
+};
+
+&board_cdc_acm_uart {
+	status = "disabled";
+};

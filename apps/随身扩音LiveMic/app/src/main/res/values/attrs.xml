@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 分组背景与卡片底色，浅色/深色分别取不同的 surface 层级 -->
+    <attr name="appGroupedBackground" format="color" />
+    <attr name="appCardBackground" format="color" />
+</resources>

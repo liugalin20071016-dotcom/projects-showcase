@@ -1,0 +1,12 @@
+/* Nordic nRF52840 Dongle (PCA10059) as receiver.
+ * App is linked at 0x1000 behind the MBR and flashed with the factory USB DFU
+ * bootloader (nrfutil package), which stays untouched.
+ * SW1 (P1.06): hold 3 s = open the 30 s pairing window. LED2 RGB shows the state. */
+/ {
+	zephyr,user {
+		pair-gpios = <&gpio1 6 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
+		led-r-gpios = <&gpio0 8 GPIO_ACTIVE_LOW>;
+		led-g-gpios = <&gpio1 9 GPIO_ACTIVE_LOW>;
+		led-b-gpios = <&gpio0 12 GPIO_ACTIVE_LOW>;
+	};
+};

@@ -1,0 +1,24 @@
+# 白名单：只有下面列出的东西进仓库。
+# 工作目录里还有线路数据、游戏解包、截图、个人配置等，它们一律不公开。
+/*
+!/.gitignore
+!/.gitattributes
+!/.github/
+!/LICENSE
+!/README.md
+!/THIRD-PARTY-NOTICES.md
+!/打包单文件.ps1
+!/src/
+!/图标/
+
+# 源码里的编译产物和运行时生成的东西
+bin/
+obj/
+*.user
+settings.json
+WebView2/
+接口记录/
+
+# 图标导出的中间文件
+/图标/png/
+/图标/预览.png

@@ -1,0 +1,45 @@
+# 打 v* 标签时：编译单文件 exe → 生成 SHA256 → GitHub 构建来源证明（可用 gh attestation verify 校验）→ 发布到 Releases
+name: release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write       # 创建 Release
+  id-token: write       # 构建来源证明要用
+  attestations: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: 编译单文件 exe
+        shell: pwsh
+        run: |
+          dotnet publish src/TswEbula -c Release -nologo -r win-x64 --self-contained false `
+            -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=none `
+            -p:AllowedReferenceRelatedFileExtensions=none -p:ContinuousIntegrationBuild=true -o out
+          Rename-Item out/TswEbula.exe TSW-Ebula.exe
+          $h = (Get-FileHash out/TSW-Ebula.exe -Algorithm SHA256).Hash.ToLower()
+          "$h  TSW-Ebula.exe" | Set-Content out/SHA256SUMS.txt -Encoding ascii
+
+      - name: 构建来源证明
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: out/TSW-Ebula.exe
+
+      - name: 发布
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            out/TSW-Ebula.exe
+            out/SHA256SUMS.txt
+            LICENSE
+            THIRD-PARTY-NOTICES.md

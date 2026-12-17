@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>GeekFan · 看板风格效果稿</title>
+  <link rel="stylesheet" href="board.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">GEEKFAN</div>
+    <nav class="tabs" id="tabs">
+      <button data-view="overview">概览</button>
+      <button disabled title="效果稿没做">曲线</button>
+      <button data-view="gpu">显卡</button>
+      <button disabled title="效果稿没做">设置</button>
+    </nav>
+    <div class="ticker" id="ticker"></div>
+    <div class="demo" title="只是效果稿的切换开关，正式界面里没有">
+      <span class="demo-label">演示</span>
+      <div class="seg" id="demo-seg">
+        <button data-scenario="normal">正常</button>
+        <button data-scenario="spill">溢出 ~1 GB</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 概览：状态条 / 行情块 / 左边两张图 + 右边策略表和显卡速览 -->
+    <section class="view" id="view-overview" hidden>
+      <div class="strip">
+        <span class="dot live" data-tone="ok"></span>
+        <div class="strip-main">
+          <div class="strip-title">自定义曲线运行中</div>
+          <div class="strip-sub">极客模式 · 按温度调节 · 滤波后 CPU 71.6 °C → 目标 3,400 RPM</div>
+        </div>
+        <div class="ctl"><span class="ctl-label">性能模式</span>
+          <div class="seg small"><button>性能</button><button class="on">极客</button></div></div>
+        <div class="ctl"><span class="ctl-label">风扇曲线</span>
+          <div class="seg small"><button>关闭</button><button>演练</button><button class="on">接管</button></div></div>
+      </div>
+
+      <div class="quotes" id="ov-quotes"></div>
+
+      <div class="ov-main">
+        <div class="ov-col">
+          <div class="panel fx" style="flex:1.25">
+            <div class="panel-head"><h3>温度</h3><span class="legend"><i style="--c:var(--blue)"></i>CPU <i style="--c:var(--violet)" class="dash"></i>GPU <i style="--c:var(--red)" class="dash"></i>紧急线</span>
+              <span class="sp"></span><div class="seg small"><button>1分</button><button class="on">5分</button><button>10分</button></div></div>
+            <div class="chart" id="chart-temp"></div>
+          </div>
+          <div class="panel fx" style="flex:1">
+            <div class="panel-head"><h3>风扇</h3><span class="legend"><i style="--c:var(--green)"></i>实测 <i style="--c:var(--text-2)" class="dash"></i>目标</span></div>
+            <div class="chart" id="chart-fan"></div>
+          </div>
+        </div>
+        <div class="ov-col">
+          <div class="panel">
+            <div class="panel-head"><h3>实时策略</h3></div>
+            <table class="kv">
+              <tr><td>当前依据</td><td class="num">按温度调节</td></tr>
+              <tr><td>滤波后 CPU</td><td class="num">71.6 °C</td></tr>
+              <tr><td>曲线目标</td><td class="num">3,400 RPM</td></tr>
+              <tr><td>重负载</td><td class="num t-ok">否 · 88 W &lt; 95 W</td></tr>
+              <tr><td>紧急温度</td><td class="num">CPU 95 · GPU 87 °C</td></tr>
+              <tr><td>最近事件</td><td class="num t-warn">42 分钟前 · EC 超时</td></tr>
+            </table>
+          </div>
+          <div class="panel link fx" data-goto="gpu" style="flex:1">
+            <div class="panel-head"><h3>显卡速览</h3><span class="sp"></span><span class="more">去显卡页 ›</span></div>
+            <div id="ov-gpu"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 显卡：行情块 / 显存条（通栏） / 左：独显树状图（最大）  右：核显树状图 + 两张走势图 -->
+    <section class="view" id="view-gpu" hidden>
+      <div class="quotes" id="gpu-quotes"></div>
+
+      <div class="panel vram" id="vram"></div>
+
+      <div class="gpu-main">
+        <div class="panel fx">
+          <div class="panel-head">
+            <h3>独显 · 各应用显存</h3><span class="muted-s">面积 = 占用量</span>
+            <span class="sp"></span>
+            <span class="ctl-label">独显独占</span>
+            <div class="seg small" id="excl-seg"><button data-excl="off">关闭</button><button data-excl="on">开启</button></div>
+          </div>
+          <div class="treemap dropzone" id="map-discrete"></div>
+          <div class="map-legend">
+            <span>颜色 = 放在共享内存（系统内存）里的比例：</span>
+            <span class="scale"><i style="background:var(--tile-g)"></i>几乎没有 <i style="background:var(--tile-y)"></i>约 1/4 <i style="background:var(--tile-r)"></i>一半以上</span>
+            <span class="foot" id="gpu-foot"></span>
+          </div>
+        </div>
+
+        <div class="gpu-side">
+          <div class="panel fx" style="flex:1.6">
+            <div class="panel-head"><h3>核显 · 各应用内存</h3><span class="muted-s">深浅 = 核显占用率</span></div>
+            <div class="treemap dropzone" id="map-integrated"></div>
+          </div>
+          <div class="panel fx" style="flex:1">
+            <div class="panel-head"><h3>占用</h3><span class="legend"><i style="--c:var(--blue)"></i>独显 <i style="--c:var(--cyan)" class="dash"></i>核显</span></div>
+            <div class="chart" id="chart-gutil"></div>
+          </div>
+          <div class="panel fx" style="flex:1">
+            <div class="panel-head"><h3>显存 · 5 分钟</h3><span class="legend"><i style="--c:var(--green)"></i>专用 <i style="--c:var(--red)"></i>共享 <i style="--c:var(--text-2)" class="dash"></i>容量</span></div>
+            <div class="chart" id="chart-gmem"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" hidden></div>
+  <script src="board.js"></script>
+</body>
+</html>

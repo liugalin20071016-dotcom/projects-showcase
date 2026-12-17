@@ -1,0 +1,31 @@
+// 从 Codex 的 switch.ps1 生成 Antigravity 版，只改要搬的文件夹和占用判断
+import fs from 'node:fs';
+let t = fs.readFileSync('D:/Agent/claude/codex-to-d/switch.ps1', 'utf8').replace(/^\ufeff/, '').replace(/\r\n/g, '\n');
+const rep = (a, b, all) => { const n = t.split(a).length - 1; if (!n || (n > 1 && !all)) throw new Error(`${n} 处：${a}`); t = t.split(a).join(b); };
+rep("[string]$Data='D:\\Agent\\Codex\\Data'", "[string]$Data='D:\\Agent\\antigravity-data'");
+rep('把 Codex 的数据', '把 Antigravity 的数据');
+const a = t.indexOf('$pkg="'), b = t.indexOf('$suffix=');
+t = t.slice(0, a) + `$map=[ordered]@{\n  Gemini="$Root\\.gemini\\antigravity"; Roaming="$Root\\AppData\\Roaming\\Antigravity"; Updater="$Root\\AppData\\Local\\antigravity-updater" }\n` + t.slice(b);
+rep("'^(ChatGPT|codex|codex-code-mode-host|codex-computer-use.*|node_repl)\\.exe$'", "'^(Antigravity|language_server.*)\\.exe$'");
+rep("if($k -eq 'Home'){", "if($k -eq 'Gemini'){");
+rep('一直盯着 .codex\\sessions', '一直盯着 Antigravity 的对话');
+rep('D:\\Agent\\Codex\\Data', 'D:\\Agent\\antigravity-data', true);
+rep('Get-Process ChatGPT,codex -ErrorAction', 'Get-Process Antigravity,language_server* -ErrorAction');
+rep('请先完全退出 ChatGPT', '请先完全退出 Antigravity');
+rep("Get-Service 'CodexSandboxService.OpenAI.Codex' -ErrorAction SilentlyContinue", '$null');
+fs.writeFileSync('D:/Agent/claude/antigravity-to-d/switch.ps1', '\ufeff' + t.replace(/\n/g, '\r\n'));
+for (const f of ['holders.ps1', '1-换到D盘.cmd', '2-改回C盘.cmd']) fs.copyFileSync('D:/Agent/claude/codex-to-d/' + f, 'D:/Agent/claude/antigravity-to-d/' + f);
+console.log(t.slice(t.indexOf('$map='), t.indexOf('$suffix=')), t.match(/Antigravity\|language_server/g)?.length, /Codex|ChatGPT/i.test(t) ? '还有 Codex 字样：' + t.match(/.{0,40}(Codex|ChatGPT).{0,30}/gi).join(' || ') : '干净');
+// 监视程序和 broker 都会占住对话文件夹：搬家、退回都先停它们再马上改名
+t = fs.readFileSync('D:/Agent/claude/antigravity-to-d/switch.ps1', 'utf8').replace(/^\ufeff/, '').replace(/\r\n/g, '\n');
+rep("'fake-broker-daemon'", "'fake-watcher[.]mjs'");
+rep('broker-daemon\' }', "broker-daemon|聊天记录.{1,3}程序.{1,3}watch[.]mjs' }");
+rep('agent-bridge 的后台程序一直盯着 Antigravity 的对话。停掉它，趁它还没被自动拉起来', 'agent-bridge 的后台程序和精简更新程序一直盯着 Antigravity 的对话。停掉它们，趁还没被自动拉起来');
+rep('先停一下 agent-bridge 后台程序(', '先停一下后台程序(');
+const i = t.indexOf("  $moved=$false\n"), j = t.indexOf('  if(-not $moved){\n    Say');
+let body = t.slice(i, j);
+t = t.slice(0, i) + '  $moved=MoveDir $k $src $bak\n' + t.slice(j);
+body = 'function MoveDir($k,$from,$to){\n' + body.replaceAll('[IO.Directory]::Move($src,$bak)', '[IO.Directory]::Move($from,$to)') + '  $moved }\n';
+t = t.replace('function SwitchOne(', () => body + 'function SwitchOne(');
+rep('  [IO.Directory]::Move($dst,$keep)\n', '  if(-not(MoveDir $k $dst $keep)){ Say "[$k] 有程序占着 D 盘那份，没动，请告诉 Claude" Yellow; return }\n');
+fs.writeFileSync('D:/Agent/claude/antigravity-to-d/switch.ps1', '\ufeff' + t.replace(/\n/g, '\r\n'));

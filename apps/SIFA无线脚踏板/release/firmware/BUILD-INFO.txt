@@ -1,0 +1,11 @@
+SIFA Wireless firmware 0.9.0
+built 2026-12-14 00:16:03 +08:00
+NCS v3.4.3
+CP protocol v1, ESB link v1, config schema 1
+
+
+target        result warnings file
+------        ------ -------- ----
+tx_xiao_sense OK            1 SIFA-pedal-xiao-sense.uf2
+
+

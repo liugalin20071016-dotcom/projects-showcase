@@ -1,0 +1,11 @@
+.git
+.env*
+.run
+.secrets
+.venv
+data
+logs
+backups
+workspaces
+__pycache__
+tests

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>屏幕均匀性测试</title>
+<style>
+  html,body{margin:0;height:100%;cursor:pointer;user-select:none;font-family:"Microsoft YaHei",system-ui,sans-serif}
+  #s{position:fixed;inset:0;transition:background .15s}
+  #tip{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);padding:18px 24px;border-radius:10px;
+       background:rgba(0,0,0,.72);color:#fff;font-size:15px;line-height:1.8;max-width:90vw}
+  #tip b{color:#ffd76a}
+  #label{position:fixed;right:12px;bottom:10px;font-size:12px;opacity:.55;mix-blend-mode:difference;color:#fff}
+  .hide{display:none}
+</style>
+</head>
+<body>
+<div id="s"></div>
+<div id="tip">
+  <b>屏幕均匀性测试</b><br>
+  按 <b>F</b> 或 <b>F11</b> 全屏，<b>点击 / 空格 / →</b> 换下一张，<b>←</b> 上一张，<b>H</b> 显示或隐藏这段说明。<br>
+  看法：先正对屏幕中心看四个角；再<b>把头移过去正对角落</b>看。<br>
+  · 正对角落时变亮了 → 视角造成的，IPS 正常现象<br>
+  · 正对角落时还是暗 → 背光不均匀
+</div>
+<div id="label"></div>
+<script>
+  const pages=[
+    ['#ffffff','白 100%'],['#bfbfbf','灰 75%'],['#808080','灰 50%'],
+    ['#404040','灰 25%'],['#1a1a1a','灰 10%'],['#000000','黑（看漏光 / 光晕，关灯看）'],
+    ['#ff0000','红'],['#00ff00','绿'],['#0000ff','蓝'],
+    ['#000000','分区测试：关灯，移动鼠标看白块周围','box']
+  ];
+  let i=0;const s=document.getElementById('s'),l=document.getElementById('label'),t=document.getElementById('tip');
+  const bx=document.createElement('div');
+  bx.style.cssText='position:fixed;width:60px;height:60px;background:#fff;left:50%;top:50%;transform:translate(-50%,-50%);display:none;pointer-events:none';
+  document.body.appendChild(bx);
+  document.addEventListener('mousemove',e=>{bx.style.left=e.clientX+'px';bx.style.top=e.clientY+'px';});
+  function show(){s.style.background=pages[i][0];l.textContent=(i+1)+'/'+pages.length+'  '+pages[i][1];
+    const isBox=pages[i][2]==='box';bx.style.display=isBox?'block':'none';document.body.style.cursor=isBox?'none':'pointer';}
+  function next(d){i=(i+d+pages.length)%pages.length;show();}
+  document.addEventListener('click',()=>{t.classList.add('hide');next(1)});
+  document.addEventListener('keydown',e=>{
+    if(e.key===' '||e.key==='ArrowRight'){e.preventDefault();t.classList.add('hide');next(1)}
+    else if(e.key==='ArrowLeft'){t.classList.add('hide');next(-1)}
+    else if(e.key==='h'||e.key==='H'){t.classList.toggle('hide')}
+    else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}
+  });
+  show();
+</script>
+</body>
+</html>

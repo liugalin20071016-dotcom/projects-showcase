@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "定时上下翻页",
+  "version": "1.1.0",
+  "description": "每隔几分钟交替向下、向上翻一次页，循环往复。",
+  "permissions": ["alarms", "scripting", "storage", "debugger"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup.html", "default_title": "定时上下翻页" }
+}

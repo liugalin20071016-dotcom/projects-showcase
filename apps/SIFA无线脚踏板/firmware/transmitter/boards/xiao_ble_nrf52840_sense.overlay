@@ -1,0 +1,29 @@
+/*
+ * Seeed XIAO nRF52840 Sense pedal (JLC SMT carrier board, hardware/pcb).
+ * Same pins as the non-Sense board (PEDAL D0, PAIR D1, MODE_A D2, MODE_B D3),
+ * so the common overlay is reused as-is.
+ *
+ * Sense-only parts are kept powered OFF:
+ *   - LSM6DS3TR-C IMU: its supply is a GPIO (P1.08). The board DTS marks it
+ *     regulator-boot-on; deleting that makes regulator-fixed drive P1.08 LOW at init.
+ *   - PDM microphone: supply P1.10, no boot-on -> driven LOW at init; pdm0 disabled.
+ *   - i2c0 (IMU bus, P0.07/P0.27) disabled so the pins are not driven into the
+ *     unpowered IMU.
+ */
+#include "xiao_ble_nrf52840.overlay"
+
+&{/lsm6ds3tr-c-en} {
+	/delete-property/ regulator-boot-on;
+};
+
+&i2c0 {
+	status = "disabled";
+};
+
+&lsm6ds3tr_c {
+	status = "disabled";
+};
+
+&pdm0 {
+	status = "disabled";
+};
